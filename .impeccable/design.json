@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-08-27T00:10:00.000Z",
-  "title": "Design System: UKK TKJ 2026 — Platform Latihan & Penilaian",
+  "title": "Design System: SIMUKA — Simulasi UKK TKJ 2026",
   "extensions": {
     "colorMeta": {
       "primary": { "role": "primary", "displayName": "Ruangguru Orange", "canonical": "#f26d0f", "tonalRamp": ["#5e2305", "#8a3508", "#f26d0f", "#f5822f", "#f89a55", "#fbb47e", "#fdd0a8", "#fdeee2"] },

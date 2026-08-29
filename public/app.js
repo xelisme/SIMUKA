@@ -1,5 +1,5 @@
 /* ============================================================
-   UKK TKJ 2026 — Platform Latihan & Penilaian  (frontend, no build)
+   SIMUKA — Simulasi UKK TKJ 2026  (frontend, no build)
    All state kept here. Only endpoints from the API contract are used.
    ============================================================ */
 

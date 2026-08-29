@@ -43,7 +43,7 @@ Current implementation (tidak di-flag binding): LLM lokal/proxy; tanpa build ste
 
 ## Brand Commitments
 
-- Name: **UKK TKJ 2026 — Platform Latihan & Penilaian**.
+- Name: **SIMUKA — Simulasi UKK TKJ 2026**.
 - Voice: ramah, edukatif Bahasa Indonesia; AI adalah tutor sabar sekaligus juri adil.
 - Tanpa aset merek eksternal, logo, atau materi hukum/bukti yang dikonfirmasi.
 

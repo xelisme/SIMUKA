@@ -185,7 +185,7 @@ const PORT = process.env.PORT || 4000;
 // On Vercel this module is required by api/[[...slug]].js — don't bind a port there.
 if (require.main === module) {
   app.listen(PORT, () => {
-    console.log('UKK TKJ 2026 Platform listening on http://localhost:' + PORT);
+    console.log('SIMUKA listening on http://localhost:' + PORT);
   });
 }
 

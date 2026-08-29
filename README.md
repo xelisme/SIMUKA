@@ -1,9 +1,9 @@
 https://github.com/user-attachments/assets/fc7badba-2e6e-4537-908a-7e3e2545e01c
 
-# UKK TKJ 2026 — Platform Latihan & Penilaian
+# SIMUKA — Simulasi UKK TKJ 2026
 
 <p align="center">
-  <a href="https://github.com/xelisme/MikroTik-Praktik">GitHub</a>
+  <a href="https://github.com/xelisme/SIMUKA">GitHub</a>
 </p>
 
 <p align="center">
@@ -84,7 +84,7 @@ Dua cara (GUI menimpa env):
 
 ## Repositori
 
-<https://github.com/xelisme/MikroTik-Praktik>
+<https://github.com/xelisme/SIMUKA>
 
 ## Lisensi
 

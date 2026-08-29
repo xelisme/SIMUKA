@@ -1,15 +1,15 @@
 {
-  "name": "soal-generator",
+  "name": "simuka",
   "version": "1.0.0",
-  "description": "UKK TKJ 2026 — Platform Latihan & Penilaian: student-first web app that generates UKK TKJ practice scenarios (soal) & jobsheets and grades real network-device output via read-only SSH or paste.",
+  "description": "SIMUKA — Simulasi UKK TKJ 2026: student-first web app that generates UKK TKJ practice scenarios (soal) & jobsheets and grades real network-device output via read-only SSH or paste.",
   "main": "server.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xelisme/MikroTik-Praktik.git"
+    "url": "git+https://github.com/xelisme/SIMUKA.git"
   },
-  "homepage": "https://github.com/xelisme/MikroTik-Praktik#readme",
+  "homepage": "https://SIMUKA.reyvien.me",
   "bugs": {
-    "url": "https://github.com/xelisme/MikroTik-Praktik/issues"
+    "url": "https://github.com/xelisme/SIMUKA/issues"
   },
   "scripts": {
     "start": "node server.js",

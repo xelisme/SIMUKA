@@ -1,6 +1,6 @@
 ---
-name: UKK TKJ 2026 — Platform Latihan & Penilaian
-description: Student-first UKK TKJ 2026 practice & assessment lab with a read-only AI juri that grades real network-device output safely, styled in a friendly Ruangguru-inspired learning surface.
+name: SIMUKA — Simulasi UKK TKJ 2026
+description: Student-first SIMUKA (Simulasi UKK TKJ 2026) practice & assessment lab with a read-only AI juri that grades real network-device output safely, styled in a friendly Ruangguru-inspired learning surface.
 colors:
   primary: "#f26d0f"
   primary-tint: "#fdeee2"
@@ -92,7 +92,7 @@ components:
     size: "56px"
 ---
 
-# Design System: UKK TKJ 2026 — Platform Latihan & Penilaian
+# Design System: SIMUKA — Simulasi UKK TKJ 2026
 
 ## Overview
 
