@@ -19,6 +19,8 @@ Web app untuk membantu siswa berlatih dan dinilai untuk Uji Kompetensi Keahlian 
 
 **Read-only AI juri.** Mekanisme inti yang sulit ditiru: AI bertindak sebagai juri yang menilai hasil praktik perangkat jaringan nyata yang diambil secara aman via SSH baca-saja — tidak pernah mengubah perangkat, tidak menjalankan perintah destruktif, dan menampilkan setiap perintah sebelum menjalankannya. Siswa mendapat penilaian autentik dan bebas risiko.
 
+SIMUKA **bukan simulator** — tidak menggantikan Packet Tracer, WinBox, atau perangkat nyata. Ia memberi latihan (skenario SPK) dan panduan (jobsheet), lalu menilai hasil praktik yang siswa kerjakan di tools mereka sendiri.
+
 ## Operating Context
 
 - Siswa mengerjakan di perangkat jaringan nyata/virtual (switch, router, server, instalasi fiber optik) di lab atau mandiri, sesuai paket P1–P4.

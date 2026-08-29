@@ -31,19 +31,23 @@ ${(el.langkahKerja && el.langkahKerja.length) ? el.langkahKerja.map((l, i) => ` 
 ${mBlock}
 ${elContext}${eqSection}
 
-INSTRUKSI:
+INSTRUKSI PENTING — ini JOBSHEET PRAKTIS, bukan teori:
 - Level diminta: "${level}". Mode: ${modeNote}.
-- Jobsheet HARUS berdasar elemen kompetensi & langkah kerja resmi di atas; kembangkan menjadi langkah praktis yang bisa diikuti siswa.
-- Untuk domain fiber optik / LAN fisik, sertakan langkah fisik (persiapan K3, penyambungan, pengukuran, labelling). Untuk domain cloud, sertakan langkah virtualisasi/CLI cloud. Untuk jaringan, sertakan konfigurasi perangkat (CLI) dan/atau langkah GUI controller/web UI.
+- Kembangkan elemen kompetensi & langkah kerja resmi di atas menjadi langkah yang LANGSUNG DIJALANKAN siswa di alat/perangkat/tools mereka (Packet Tracer, WinBox, WebUI controller, gear nyata, dll).
+- SETIAP langkah wajib berisi AKSI KONKRET:
+  * "cli": perintah LENGKAP yang bisa di-copy-paste & langsung dijalankan (mis. "ip addr add 192.168.1.1/24 dev eth0", "/interface vlan add name=vlan10 vlan-id=10 interface=ether2"). HANYA perintah — jangan beri penjelasan di sini.
+  * "gui": path menu PRESIS langkah demi langkah (mis. "WebUI > Network > VLAN > Add > VLAN ID 10 > Apply"). HANYA langkah klik — jangan narasi.
+  * "note": MAKSIMAL 1 kalimat — hanya peringatan K3/keselamatan/tips jebakan. Jangan jelaskan konsep.
+- "pengantar": MAKSIMAL 2 kalimat (kenapa dipelajari). "tujuan": poin singkat, bukan narasi.
+- Domain fiber optik / LAN fisik: sertakan langkah fisik NYATA (K3, penyambungan, ukur dengan power meter/OTDR, labelling) dengan aksi konkret. Cloud: langkah CLI/console. Jaringan: konfigurasi perangkat (CLI) dan/atau langkah GUI controller.
 
 TINGKAT KESULITAN (wajib bedakan output per level):
-  - pemula: langkah SANGAT rinci, asumsi siswa belum punya pengetahuan awal. 2-3 bagian, total 4-8 langkah. Beri contoh perintah LENGKAP & jelas. HINDARI istilah lanjut tanpa penjelasan. Latihan 3 soal SANGAT dasar (mis. "buat VLAN 10", "isi IP address pada interface"). Fokus langkah fisik/dasar.
-- menengah: tambahkan variasi & troubleshooting dasar, asumsi siswa paham dasar. 3-5 bagian, total 8-14 langkah. Latihan 3-4 soal modifikasi.
-- lanjut: tambahkan konsep mendalam, optimasi, dan bagian "Monitoring & Troubleshooting". Asumsi siswa MAHIR — kurangi penjelasan berlebihan. 5-8 bagian, total 14-25 langkah. Latihan 4-5 soal yang butuh desain/optimasi.
+  - pemula: langkah SANGAT rinci, asumsi belum punya pengetahuan awal. 2-3 bagian, total 4-8 langkah. cli/gui HARUS perintah LENGKAP & jelas. HINDARI istilah lanjut. Latihan 3 soal SANGAT dasar. Fokus langkah fisik/dasar.
+  - menengah: tambahkan variasi & troubleshooting dasar. 3-5 bagian, total 8-14 langkah. Latihan 3-4 soal modifikasi.
+  - lanjut: konsep mendalam + bagian "Monitoring & Troubleshooting". Asumsi MAHIR — kurangi penjelasan. 5-8 bagian, total 14-25 langkah. Latihan 4-5 soal desain/optimasi.
 
-- Susun gaya jobsheet: pengantar (kenapa dipelajari), tujuan (poin yang dicapai), lalu bagian-bagian (A, B, C, ...) di mana tiap bagian berisi langkah praktik.
-- Tiap langkah berisi: "cli" (perintah/OS/device, mis. "ip addr add 192.168.1.1/24 dev eth0" atau perintah device), "gui" (langkah menu Web UI/controller/GUI, mis. "Masuk ke controller > Network > tambah VLAN 10"), dan "note" (peringatan/tips). Untuk mode gui hanya isi gui, mode cli hanya isi cli, mode both isi keduanya.
-- Tambahkan "latihan" (jumlah sesuai level) dan "catatan" (tips/perhatian umum; untuk lanjut sertakan catatan K3/performa).
+- Susun gaya jobsheet: pengantar singkat, tujuan, lalu bagian (A, B, C, ...) berisi langkah praktis.
+- Tambahkan "latihan" (jumlah sesuai level) dan "catatan" (tips umum; untuk lanjut sertakan K3/performa).
 - Ini tutorial, BUKAN soal — jangan sertakan kunci penilaian.
 
 Output HARUS JSON object persis:
