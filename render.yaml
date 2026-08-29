@@ -15,7 +15,7 @@
 
 services:
   - type: web
-    name: mikrotik-praktik
+    name: ukk-tkj-2026
     runtime: node
     plan: free
     buildCommand: npm install

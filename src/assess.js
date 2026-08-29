@@ -3,7 +3,7 @@ const materials = require('./materials');
 const llm = require('./llm');
 const store = require('./store');
 
-// Generic TKJ assessment areas (replaces MikroTik-specific areas).
+// Generic TKJ assessment areas.
 const TKJ_AREAS = ['Topologi', 'Pengalamatan', 'Keamanan', 'Layanan', 'Dokumentasi', 'K3'];
 
 function buildAnalyzePrompt({ packageId, elementIndex, scenarioId, mode, output, tutorialContext }) {
