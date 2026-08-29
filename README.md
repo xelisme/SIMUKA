@@ -1,13 +1,9 @@
-
-
 https://github.com/user-attachments/assets/fc7badba-2e6e-4537-908a-7e3e2545e01c
 
-
-# MikroTik Praktik - Guru & Juri AI
+# UKK TKJ 2026 — Platform Latihan & Penilaian
 
 <p align="center">
-  <a href="https://github.com/xelisme/MikroTik-Praktik">GitHub</a> |
-  <a href="https://mikrotik-praktik.reyvien.me">Live Demo</a>
+  <a href="https://github.com/xelisme/MikroTik-Praktik">GitHub</a>
 </p>
 
 <p align="center">
@@ -16,17 +12,26 @@ https://github.com/user-attachments/assets/fc7badba-2e6e-4537-908a-7e3e2545e01c
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License"/>
 </p>
 
-Web app for learning MikroTik RouterOS by actually doing it. An AI acts as a read-only judge that grades real router configs safely over SSH.
+Platform latihan dan penilaian untuk Uji Kompetensi Keahlian (UKK) 2026 jurusan Teknik Komputer dan Jaringan (TKJ) SMK. Mengambil dari paket soal resmi (P1–P4) dan bertindak sebagai juri baca-saja yang menilai praktik siswa secara aman.
 
-Use any OpenAI-compatible endpoint you like. Set it in the Settings panel or via environment variables. No code changes, no lock-in.
+Gunakan endpoint apa pun yang kompatibel dengan OpenAI. Atur di panel Settings atau via environment variable. Tanpa ubah kode, tanpa lock-in.
 
 <table>
-<tr><td><b>Buat Soal</b></td><td>AI writes practice scenarios with hidden success criteria stored server-side.</td></tr>
-<tr><td><b>Nilai Konfigurasi</b></td><td>Grades configs over read-only SSH (or pasted /export) with L1 to L3 hints that teach instead of handing over answers.</td></tr>
-<tr><td><b>Tutorial / Latihan</b></td><td>AI builds jobsheets with GUI and CLI steps from PDF sources and domain references.</td></tr>
-<tr><td><b>Asisten AI</b></td><td>Context-aware chat in Bahasa Indonesia that explains concepts as you work.</td></tr>
-<tr><td><b>Read-only by design</b></td><td>SSH audit runs only safe commands. Destructive input is rejected before it executes.</td></tr>
+<tr><td><b>Buat Soal</b></td><td>AI menyusun skenario praktik bergaya SPK (konteks bisnis, requirement, batasan, langkah kerja, kriteria sukses tersembunyi) dari elemen kompetensi paket terpilih.</td></tr>
+<tr><td><b>Nilai</b></td><td>Menilai hasil praktik via SSH baca-saja atau output yang di-paste terhadap langkah kerja elemen / peralatan, atau kriteria tersembunyi skenario. Petunjuk L1–L3 mengajar, bukan sekadar memberi jawaban.</td></tr>
+<tr><td><b>Tutorial / Latihan</b></td><td>AI menyusun jobsheet dengan langkah GUI dan CLI dari elemen kompetensi paket.</td></tr>
+<tr><td><b>Asisten AI</b></td><td>Chat kontekstual berbahasa Indonesia yang menjelaskan konsep sambil bekerja (termasuk hasil audit SSH langsung).</td></tr>
+<tr><td><b>Read-only by design</b></td><td>Audit SSH hanya menjalankan perintah aman. Input destruktif ditolak sebelum dieksekusi.</td></tr>
 </table>
+
+Paket yang didukung (sumber: `data/ukk2026.json`):
+
+| ID | Paket | Unit |
+|----|-------|------|
+| P1 | Junior Cyber Security | 9 |
+| P2 | Junior Cloud Engineer | 4 |
+| P3 | Fiber Optik | 8 |
+| P4 | Junior Technical Support / LAN | 5 |
 
 ---
 
@@ -60,12 +65,12 @@ Dua cara (GUI menimpa env):
 | File | Isi |
 |------|-----|
 | `server.js` | Express app, route wiring, cookie settings |
-| `render.yaml` | Render deploy config |
-| `vercel.json` | Vercel: force-bundle `references/` |
+| `data/ukk2026.json` | Data resmi UKK TKJ 2026 (paket, unit, elemen, langkah kerja, peralatan, contoh soal) |
+| `src/packages.js` | Loader data tunggal (listPackages, getPackage, listElements, getEquipment, searchElements, buildDomainBrief, dll.) |
 | `src/` | llm, scenarios, assess, tutorial, chat, ssh, store, materials |
-| `references/` | referensi domain MikroTik (command, bank skenario, checklist) |
-| `public/` | index.html, app.js (UI) |
-| `demo/` | website-walkthrough.mp4 |
+| `references/` | referensi domain TKJ (`tkj-domain.md`) |
+| `public/` | index.html, app.js, style.css (UI) |
+| `render.yaml` | Render deploy config |
 
 ---
 

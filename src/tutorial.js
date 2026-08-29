@@ -1,78 +1,59 @@
 const crypto = require('crypto');
-const fs = require('fs');
-const path = require('path');
-const { execFile } = require('child_process');
-const util = require('util');
-const execFileP = util.promisify(execFile);
+const packages = require('./packages');
 const materials = require('./materials');
 const llm = require('./llm');
 const store = require('./store');
 
-const SOURCES_DIR = process.env.SOURCES_DIR || path.join(__dirname, '..', 'sources');
-
-function listSources() {
-  try {
-    return fs.readdirSync(SOURCES_DIR)
-      .filter((f) => /\.pdf$/i.test(f))
-      .map((f) => ({ name: f }));
-  } catch {
-    return [];
-  }
-}
-
-// Extract text from a jobsheet PDF via pdftotext (photos are not ingested, text only).
-async function readSource(name) {
-  const fp = path.join(SOURCES_DIR, path.basename(name)); // basename guards path traversal
-  if (!fs.existsSync(fp)) throw new Error('Source tidak ditemukan: ' + name);
-  const { stdout } = await execFileP('pdftotext', ['-layout', fp, '-']);
-  return stdout;
-}
-
-function buildTutorialPrompt({ level, topic, mode, sourceText }) {
-  const mBlock = materials.buildMaterialsBlock({ cmd: true, gui: mode === 'gui' || mode === 'both' });
+function buildTutorialPrompt({ packageId, elementIndex, level, mode }) {
+  const el = packages.getElement(packageId, elementIndex);
+  const mBlock = materials.buildMaterialsBlock({ packageId });
   const modeNote =
-    mode === 'gui' ? 'HANYA Winbox GUI (jelaskan lewat menu Winbox)' :
-    mode === 'cli' ? 'HANYA CLI Terminal (berikan perintah lengkap)' :
-    'DUA versi untuk tiap langkah: Winbox GUI DAN CLI Terminal';
+    mode === 'gui' ? 'HANYA langkah GUI / Web UI / controller (jelaskan lewat menu antarmuka)' :
+    mode === 'cli' ? 'HANYA perintah CLI / OS (berikan perintah lengkap)' :
+    'DUA versi untuk tiap langkah: GUI/Web UI DAN CLI/OS';
 
-  const srcSection = sourceText
-    ? `MATERI SUMBER (jobsheet murid — jadikan acuan langkah nyata, ikuti urutannya):\n===== SOURCE =====\n${sourceText}\n===== END SOURCE =====\n`
+  const elContext = el ? `
+ELEMEN KOMPETENSI YANG DIJADIKAN JOBSHEET:
+- Unit: ${el.unitJudul || '-'}
+- Elemen: ${el.elemen || '-'}
+- Langkah Kerja Resmi (jadikan kerangka jobsheet):
+${(el.langkahKerja && el.langkahKerja.length) ? el.langkahKerja.map((l, i) => `  ${i + 1}. ${l}`).join('\n') : '  (tidak ada langkah kerja terurai; susun langkah praktis yang masuk akal untuk elemen ini)'}
+` : '(elemen tidak ditemukan — buat jobsheet umum untuk paket tersebut)';
+
+  const pkg = packages.getPackage(packageId);
+  const eq = pkg && pkg.peralatan && pkg.peralatan.length
+    ? pkg.peralatan.map((x) => `  - ${x.nama}${x.spesifikasi ? ' — ' + x.spesifikasi : ''}`).join('\n')
     : '';
+  const eqSection = eq ? `\nPERALATAN YANG TERSEDIA:\n${eq}\n` : '';
 
-  return `Kamu adalah guru praktik MikroTik RouterOS. Buatkan TUTORIAL/LATIHAN (bukan soal ujian) berbentuk jobsheet yang jelas agar murid bisa mempraktikkan langsung di router.
+  return `Kamu adalah guru praktik UKK TKJ 2026 (Teknik Komputer dan Jaringan, SMK). Buatkan TUTORIAL/LATIHAN (bukan soal ujian) berbentuk jobsheet yang jelas agar siswa bisa mempraktikkan langsung elemen kompetensi di bawah.
 
 ${mBlock}
-${srcSection}
+${elContext}${eqSection}
 
 INSTRUKSI:
-- Level diminta: "${level}". Topik: "${topic || 'bebas'}".
-- Mode: ${modeNote}.
+- Level diminta: "${level}". Mode: ${modeNote}.
+- Jobsheet HARUS berdasar elemen kompetensi & langkah kerja resmi di atas; kembangkan menjadi langkah praktis yang bisa diikuti siswa.
+- Untuk domain fiber optik / LAN fisik, sertakan langkah fisik (persiapan K3, penyambungan, pengukuran, labelling). Untuk domain cloud, sertakan langkah virtualisasi/CLI cloud. Untuk jaringan, sertakan konfigurasi perangkat (CLI) dan/atau langkah GUI controller/web UI.
 
-ATURAN NAMA (PENTING):
-- Jika topik tidak kosong, topik ADALAH nama jobsheet/network secara harfiah. Gunakan sebagai nama di SELURUH langkah: SSID WiFi, nama hotspot server, address-pool, server profile, user profile, nama user, dan DNS name (login.<namalower>.net). JANGAN mengarang nama bisnis lain (mis. jangan pakai "Cafe Ngopi" kalau topik sudah menyebut nama lain).
-- Jika topik terlihat mengandung kata penyerta (mis. "taht the name"), ambil NAMA INTI-nya saja sebagai identitas.
-- Field "title" HARUS berbentuk "Jobsheet <NamaInti> (<LevelKapital>)", contoh: topik "Gay Louis Jew Hotspot", level "lanjut" -> "Jobsheet Gay Louis Jew Hotspot (Lanjut)".
-- Jika topik kosong, pilih topik yang masuk akal dan gunakan satu nama konsisten di seluruh tutorial.
+TINGKAT KESULITAN (wajib bedakan output per level):
+  - pemula: langkah SANGAT rinci, asumsi siswa belum punya pengetahuan awal. 2-3 bagian, total 4-8 langkah. Beri contoh perintah LENGKAP & jelas. HINDARI istilah lanjut tanpa penjelasan. Latihan 3 soal SANGAT dasar (mis. "buat VLAN 10", "isi IP address pada interface"). Fokus langkah fisik/dasar.
+- menengah: tambahkan variasi & troubleshooting dasar, asumsi siswa paham dasar. 3-5 bagian, total 8-14 langkah. Latihan 3-4 soal modifikasi.
+- lanjut: tambahkan konsep mendalam, optimasi, dan bagian "Monitoring & Troubleshooting". Asumsi siswa MAHIR — kurangi penjelasan berlebihan. 5-8 bagian, total 14-25 langkah. Latihan 4-5 soal yang butuh desain/optimasi.
 
-TINGKAT KESULITAN (wajib bedakan output per level — jangan hasilkan kedalaman sama untuk semua level):
-- pemula: 1 router, 1 WAN + 1 LAN/wlan. HANYA layanan inti (mis. DHCP client + NAT, atau hotspot sederhana 1 user). Langkah SANGAT rinci (tiap klik dijelaskan), tanpa asumsi pengetahuan. JANGAN sertakan mangle, queue tree, VLAN, atau user profile kompleks. 2-3 bagian, total 4-8 langkah. Latihan 3 soal sederhana.
-- menengah: tambahkan user profile (bandwidth limit), simple queue per-IP, manajemen beberapa user, monitoring, dan troubleshooting dasar (ping test). Asumsi murid paham Winbox. 3-5 bagian, total 8-14 langkah. Latihan 3-4 soal modifikasi.
-- lanjut: tambahkan queue tree + mangle prioritas (connection marking), VLAN/segmentasi, multi-interface, advanced user management, dan tuning performa. Asumsi murid MAHIR — kurangi "klik +" berlebihan, cukup navigasi singkat + referensi CLI. WAJIB ada bagian "Monitoring & Troubleshooting" dan konsep mendalam (QoS/prioritas). 5-8 bagian, total 14-25 langkah. Latihan 4-5 soal yang butuh desain/optimasi, bukan sekadar ikut.
-
-- Susun tutorial gaya jobsheet: pengantar (kenapa ini dipelajari), tujuan (poin yang dicapai setelah latihan), lalu bagian-bagian (A, B, C, ...) di mana tiap bagian berisi langkah praktik.
-- Tiap langkah berisi: "gui" (penjelasan menu Winbox, mis. "IP > DHCP Client > klik +") dan "cli" (perintah CLI lengkap, mis. "/ip dhcp-client add interface=ether1"). Untuk mode gui hanya isi gui, mode cli hanya isi cli, mode both isi keduanya. Isi "note" bila ada peringatan/ tips.
-- Tambahkan bagian "latihan" (jumlah sesuai level di atas) dan "catatan" (tips/perhatian umum; untuk lanjut sertakan catatan performa).
+- Susun gaya jobsheet: pengantar (kenapa dipelajari), tujuan (poin yang dicapai), lalu bagian-bagian (A, B, C, ...) di mana tiap bagian berisi langkah praktik.
+- Tiap langkah berisi: "cli" (perintah/OS/device, mis. "ip addr add 192.168.1.1/24 dev eth0" atau perintah device), "gui" (langkah menu Web UI/controller/GUI, mis. "Masuk ke controller > Network > tambah VLAN 10"), dan "note" (peringatan/tips). Untuk mode gui hanya isi gui, mode cli hanya isi cli, mode both isi keduanya.
+- Tambahkan "latihan" (jumlah sesuai level) dan "catatan" (tips/perhatian umum; untuk lanjut sertakan catatan K3/performa).
 - Ini tutorial, BUKAN soal — jangan sertakan kunci penilaian.
 
 Output HARUS JSON object persis:
 {
   "title": string,
   "level": string,
-  "topic": string,
   "mode": "gui"|"cli"|"both",
   "pengantar": string,
   "tujuan": [string],
-  "bagian": [ { "judul": string, "steps": [ { "urutan": number, "gui": string, "cli": string, "note": string } ] } ],
+  "bagian": [ { "judul": string, "steps": [ { "urutan": number, "cli": string, "gui": string, "note": string } ] } ],
   "latihan": [string],
   "catatan": string
 }
@@ -81,26 +62,29 @@ ${materials.jsonOutputInstruction()}`;
 }
 
 async function generate(body, opts) {
+  const packageId = body.packageId;
+  const elementIndex = Number(body.elementIndex);
+  if (!packageId || !packages.getPackage(packageId)) {
+    throw new Error('packageId tidak valid. Pilih paket UKK TKJ 2026 yang tersedia (P1..P4).');
+  }
+  if (!Number.isInteger(elementIndex) || elementIndex < 0 || !packages.getElement(packageId, elementIndex)) {
+    throw new Error('elementIndex tidak valid untuk paket tersebut.');
+  }
   const level = body.level || 'pemula';
-  const topic = body.topic || '';
   const mode = ['gui', 'cli', 'both'].includes(body.mode) ? body.mode : 'both';
 
-  let sourceText = '';
-  if (body.source) {
-    try { sourceText = await readSource(body.source); } catch (e) { /* fall back to no source */ }
-  }
-
   const parsed = await llm.complete([
-    { role: 'system', content: 'Kamu menyusun tutorial praktik MikroTik dalam bahasa Indonesia. Balas hanya JSON.' },
-    { role: 'user', content: buildTutorialPrompt({ level, topic, mode, sourceText }) }
+    { role: 'system', content: 'Kamu menyusun tutorial praktik UKK TKJ 2026 dalam bahasa Indonesia. Balas hanya JSON.' },
+    { role: 'user', content: buildTutorialPrompt({ packageId, elementIndex, level, mode }) }
   ], { json: true, settings: opts && opts.settings });
 
   const id = 'tut_' + crypto.randomBytes(5).toString('hex');
   const full = {
     id,
+    packageId,
+    elementIndex,
     title: parsed.title || 'Tutorial Praktik',
     level: parsed.level || level,
-    topic: parsed.topic || topic,
     mode, // label reflects the mode the user explicitly requested
     pengantar: parsed.pengantar || '',
     tujuan: Array.isArray(parsed.tujuan) ? parsed.tujuan : [],
@@ -115,9 +99,10 @@ async function generate(body, opts) {
 function publicView(full) {
   return {
     id: full.id,
+    packageId: full.packageId,
+    elementIndex: full.elementIndex,
     title: full.title,
     level: full.level,
-    topic: full.topic,
     mode: full.mode,
     pengantar: full.pengantar,
     tujuan: full.tujuan,
@@ -127,4 +112,4 @@ function publicView(full) {
   };
 }
 
-module.exports = { listSources, readSource, generate, publicView };
+module.exports = { generate, publicView };

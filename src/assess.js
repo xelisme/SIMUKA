@@ -1,19 +1,40 @@
+const packages = require('./packages');
 const materials = require('./materials');
 const llm = require('./llm');
 const store = require('./store');
 
-function buildAnalyzePrompt({ scenario, mode, output, tutorialContext }) {
-  const mBlock = materials.buildMaterialsBlock({ cmd: true, audit: true });
+// Generic TKJ assessment areas (replaces MikroTik-specific areas).
+const TKJ_AREAS = ['Topologi', 'Pengalamatan', 'Keamanan', 'Layanan', 'Dokumentasi', 'K3'];
+
+function buildAnalyzePrompt({ packageId, elementIndex, scenarioId, mode, output, tutorialContext }) {
+  const mBlock = materials.buildMaterialsBlock(packageId ? { packageId } : {});
 
   let req, batasan, criteria;
-  if (scenario) {
-    req = scenario.requirement;
-    batasan = scenario.batasan;
-    criteria = scenario.hiddenCriteria && scenario.hiddenCriteria.length
+  const el = packageId ? packages.getElement(packageId, elementIndex) : null;
+  const scenario = scenarioId ? store.scenarios.get(scenarioId) : null;
+  if (el) {
+    const pkg = packages.getPackage(packageId);
+    const eq = pkg && pkg.peralatan && pkg.peralatan.length
+      ? pkg.peralatan.map((x) => `- ${x.nama}${x.spesifikasi ? ' — ' + x.spesifikasi : ''}`).join('\n')
+      : '(tidak ada data peralatan)';
+    req = `Elemen kompetensi: ${el.elemen || '-'} (Unit: ${el.unitJudul || '-'})`;
+    batasan = `Peralatan: ${eq}`;
+    const lk = (el.langkahKerja && el.langkahKerja.length)
+      ? el.langkahKerja.map((l, i) => `${i + 1}. ${l}`).join('\n')
+      : '(tidak ada langkah kerja terurai; nilai berdasarkan best practice TKJ)';
+    criteria = `Langkah kerja yang harus tercermin pada output:\n${lk}\n\nPeralatan yang digunakan: ${eq}`;
+  } else if (scenario) {
+    req = `Skenario praktik: ${scenario.title || '-'}`;
+    batasan = scenario.batasan || '-';
+    const lk = (scenario.langkahKerja && scenario.langkahKerja.length)
+      ? scenario.langkahKerja.map((l, i) => `${i + 1}. ${l}`).join('\n')
+      : '(tidak ada langkah kerja terurai)';
+    const hc = (scenario.hiddenCriteria && scenario.hiddenCriteria.length)
       ? scenario.hiddenCriteria.map((c, i) => `${i + 1}. ${c.point} — cek: ${c.check}`).join('\n')
-      : '(tidak ada skenario spesifik; nilai berdasarkan output umum & best practice RouterOS)';
+      : '(tidak ada kriteria tersembunyi)';
+    criteria = `Requirement: ${scenario.requirement || '-'}\n\nLangkah kerja siswa:\n${lk}\n\nKriteria sukses internal (hanya untuk juri):\n${hc}`;
   } else if (tutorialContext) {
-    req = `Jobsheet praktik: ${tutorialContext.title || '(tanpa judul)'} (topik: ${tutorialContext.topic || '-'})`;
+    req = `Jobsheet praktik: ${tutorialContext.title || '(tanpa judul)'}`;
     const steps = Array.isArray(tutorialContext.bagian)
       ? tutorialContext.bagian
           .map((b) => {
@@ -24,43 +45,43 @@ function buildAnalyzePrompt({ scenario, mode, output, tutorialContext }) {
           .join('\n')
       : '';
     batasan = steps || '-';
-    criteria = `Tidak ada kriteria tersembunyi resmi. Nilai berdasarkan apakah output router mencerminkan langkah-langkah jobsheet di atas dan best practice RouterOS. Fokus topik: ${tutorialContext.topic || '-'}.`;
+    criteria = `Tidak ada kriteria resmi. Nilai berdasarkan apakah output mencerminkan langkah-langkah jobsheet di atas dan best practice TKJ.`;
   } else {
-    req = '(tidak ada skenario spesifik)';
+    req = '(tidak ada elemen/tutorial spesifik)';
     batasan = '-';
-    criteria = '(tidak ada skenario spesifik; nilai berdasarkan output umum & best practice RouterOS)';
+    criteria = '(tidak ada elemen spesifik; nilai berdasarkan output umum & best practice TKJ)';
   }
 
   const isGui = mode === 'gui';
-  const modeLabel = isGui ? 'GUI (WinBox)' : 'CLI (Terminal)';
+  const modeLabel = isGui ? 'GUI (Web UI / Controller / Menu)' : 'CLI (Terminal / Perangkat / OS)';
   const guiNote = isGui
-    ? `\nMATERI GUI (pakai bahasa menu Winbox untuk hint, mis. "IP > Hotspot > Users"):\n${materials.loadAll().gui}\n`
+    ? `\nMATERI GUI: arahkan lewat NAVIGASI MENU / WEB UI / controller (contoh: "Masuk ke controller > Network > VLAN > tambah VLAN 10").\n`
     : '';
 
   const formatRule = isGui
     ? `FORMAT MODE GUI (WAJIB DIKUTI):
-- level2: arahkan lewat NAVIGASI MENU WINBOX (contoh: "IP > Addresses > klik + > Address: 192.168.100.1/24, Interface: wlan1 > OK"), BUKAN perintah CLI.
-- level3: jelaskan langkah navigasi WinBox lengkap untuk memperbaiki.
-- fixCommands: tulis langkah menu WinBox (bukan perintah CLI), pisahkan beberapa langkah dengan baris baru.`
+- level2: arahkan lewat NAVIGASI MENU / WEB UI / controller (contoh: "Controller > Network > klik + > VLAN ID: 10, Name: SISWA > Simpan"), BUKAN perintah CLI.
+- level3: jelaskan langkah navigasi GUI lengkap untuk memperbaiki.
+- fixCommands: tulis langkah menu GUI (bukan perintah CLI), pisahkan beberapa langkah dengan baris baru.`
     : `FORMAT MODE CLI (WAJIB DIKUTI):
-- level2: arahkan lewat PERINTAH CLI spesifik (contoh: "/ip address add address=192.168.100.1/24 interface=wlan1").
+- level2: arahkan lewat PERINTAH CLI / OS spesifik (contoh: "ip addr add 192.168.10.1/24 dev eth0" atau perintah device "interface vlan 10").
 - level3: berikan perintah CLI perbaikan lengkap.
 - fixCommands: tulis perintah CLI (bisa multi-baris, pisahkan dengan \\n).`;
 
-  return `Kamu adalah juri praktik MikroTik RouterOS. Kamu menilai konfigurasi murid secara READ-ONLY dan membimbing dengan hint bertahap. Kamu TIDAK PERNAH mengubah konfigurasi router.
+  return `Kamu adalah juri praktik UKK TKJ 2026 (Teknik Komputer dan Jaringan, SMK). Kamu menilai hasil praktik siswa secara READ-ONLY dan membimbing dengan hint bertahap. Kamu TIDAK PERNAH mengubah konfigurasi perangkat/server.
 
 MATERI ACUAN:
 ${mBlock}
 ${guiNote}
 
-SKENARIO YANG DINILAI:
+ELEMEN / KONTEKS YANG DINILAI:
 Requirement: ${req}
 Batasan: ${batasan}
 
 KRITERIA SUKSES INTERNAL (yang harus kamu verifikasi lewat output):
 ${criteria}
 
-OUTPUT ROUTER (hasil command read-only yang sudah dijalankan):
+OUTPUT SISWA (hasil perintah read-only / konfigurasi yang di-paste):
 ===== BEGIN OUTPUT =====
 ${output}
 ===== END OUTPUT =====
@@ -69,17 +90,17 @@ MODE PENILAIAN: ${modeLabel}
 ${formatRule}
 
 TUGAS:
-- Bandingkan output router dengan kriteria sukses & best practice. Temukan kesalahan / ketidaksesuaian.
+- Bandingkan output siswa dengan kriteria sukses & best practice TKJ. Temukan kesalahan / ketidaksesuaian.
 - Untuk TIAP masalah buat object issue:
-  area: nama area (mis. "NAT", "Hotspot User Profile", "Wireless", "Routing")
+  area: salah satu dari [${TKJ_AREAS.join(', ')}] (pilih yang paling sesuai)
   severity: "low" | "medium" | "high"
   level1: arahkan area SAJA, bukan detail (1-2 kalimat, gaya "coba cek bagian X")
   level2: persempit ke langkah spesifik TANPA memberi nilai jawaban — ikuti FORMAT MODE di atas
   level3: jawaban penuh — apa yang salah, kenapa salah, dan cara memperbaiki — ikuti FORMAT MODE di atas
   fixCommands: string perbaikan SEBAGAI SARAN TEKS (tidak dijalankan) — ikuti FORMAT MODE di atas
   concept: penjelasan prinsip singkat di baliknya
-- summary: ringkasan status konfigurasi (apa yang sudah benar, apa yang belum).
-- Kalau tidak ada masalah: issues = [] dan summary menyatakan konfigurasi sudah sesuai kriteria.
+- summary: ringkasan status hasil praktik (apa yang sudah benar, apa yang belum).
+- Kalau tidak ada masalah: issues = [] dan summary menyatakan hasil sudah sesuai kriteria.
 - Urutkan issues dari severity tinggi ke rendah.
 
 Output HARUS JSON object persis:
@@ -91,18 +112,17 @@ Output HARUS JSON object persis:
 ${materials.jsonOutputInstruction()}`;
 }
 
-async function analyze({ scenarioId, mode, output, tutorialContext, settings }) {
-  if (!output || !output.trim()) throw new Error('Output router kosong. Paste hasil command atau jalankan audit SSH dulu.');
-  const scenario = scenarioId ? store.scenarios.get(scenarioId) : null;
-  const useMode = mode || (scenario && scenario.mode) || (tutorialContext && tutorialContext.mode) || 'cli';
+async function analyze({ packageId, elementIndex, scenarioId, mode, output, tutorialContext, settings }) {
+  if (!output || !output.trim()) throw new Error('Output kosong. Paste hasil perintah/read-only atau jalankan audit SSH dulu.');
+  const useMode = mode || (tutorialContext && tutorialContext.mode) || 'cli';
 
   const parsed = await llm.complete([
-    { role: 'system', content: 'Kamu menilai konfigurasi MikroTik secara read-only dalam bahasa Indonesia. Balas hanya JSON.' },
-    { role: 'user', content: buildAnalyzePrompt({ scenario, mode: useMode, output, tutorialContext }) }
+    { role: 'system', content: 'Kamu menilai praktik TKJ secara read-only dalam bahasa Indonesia. Balas hanya JSON.' },
+    { role: 'user', content: buildAnalyzePrompt({ packageId, elementIndex, scenarioId, mode: useMode, output, tutorialContext }) }
   ], { json: true, settings });
   const issues = Array.isArray(parsed.issues) ? parsed.issues.map((it, i) => ({
     id: i + 1,
-    area: it.area || 'Umum',
+    area: TKJ_AREAS.includes(it.area) ? it.area : (it.area || 'Umum'),
     severity: ['low', 'medium', 'high'].includes(it.severity) ? it.severity : 'medium',
     level1: it.level1 || '',
     level2: it.level2 || '',

@@ -1,0 +1,1122 @@
+{
+  "meta": {
+    "title": "Uji Kompetensi Keahlian (UKK) Teknik Komputer dan Jaringan 2025/2026",
+    "konsentrasi": "Teknik Komputer dan Jaringan",
+    "kode": "KM25.4.2.1",
+    "alokasiWaktuPaket": "8 jam",
+    "sumber": "Daftar Unit per Paket UKK TKJ 2026 + Dokumen SPK/INV/KAP/PPsp resmi"
+  },
+  "packages": [
+    {
+      "id": "P1",
+      "title": "Pembangunan Sistem Monitoring Jaringan dan Server Real-Time untuk Peningkatan Kinerja dan Keamanan Layanan Jaringan",
+      "jabatanKerja": "Junior Cyber Security",
+      "skema": "Skema Sertifikasi Okupasi IT Security Management Administrator dan SKKNI Nomor 55 Tahun 2015",
+      "alokasiWaktu": "8 jam",
+      "kode": "KM25.4.2.1",
+      "units": [
+        {
+          "kode": "J.62090.001.01",
+          "judul": "Menerapkan Prinsip Perlindungan Informasi"
+        },
+        {
+          "kode": "J.62090.003.01",
+          "judul": "Menerapkan Prinsip Keamanan Informasi untuk Penggunaan Jaringan Internet"
+        },
+        {
+          "kode": "J.62090.004.01",
+          "judul": "Menerapkan Prinsip Keamanan Informasi pada Transaksi Elektronik"
+        },
+        {
+          "kode": "J.62090.006.01",
+          "judul": "Melaksanakan Kebijakan Keamanan Informasi"
+        },
+        {
+          "kode": "J.62090.011.01",
+          "judul": "Menerapkan Standar-Standar Keamanan Informasi yang Berlaku"
+        },
+        {
+          "kode": "J.62090.012.01",
+          "judul": "Mengaplikasikan Ketentuan/Persyaratan Keamanan Informasi"
+        },
+        {
+          "kode": "J.62090.023.01",
+          "judul": "Mengelola Keamanan Fisik"
+        },
+        {
+          "kode": "J.62090.024.01",
+          "judul": "Melaksanakan Pencatatan Asset"
+        },
+        {
+          "kode": "J.62090.026.01",
+          "judul": "Menyediakan Dukungan Keamanan Bagi Pengguna"
+        }
+      ],
+      "elements": [
+        {
+          "unitJudul": "Menerapkan Prinsip Perlindungan Informasi",
+          "elemen": "Mendefinisikan prosedur keamanan informasi yang tepat untuk tiap klasifikasi",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menerapkan Prinsip Perlindungan Informasi",
+          "elemen": "Mengidentifikasi kelemahan dari informasi dalam sistem komunikasi bisnis",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menerapkan Prinsip Perlindungan Informasi",
+          "elemen": "Menerapkan akses kontrol lingkungan Komputasi yang sesuai",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Konfigurasi dasar perangkat jaringan"
+          ]
+        },
+        {
+          "unitJudul": "Menerapkan Prinsip Perlindungan Informasi",
+          "elemen": "Mematuhi dan melaksanakan petunjuk yang terdapat pada dokumen yang diterbitkan khusus oleh pemerintah atau badan‐badan resmi terkait untuk mengelola sistem operasi",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menerapkan Prinsip Perlindungan Informasi",
+          "elemen": "Mengumpulkan dan memelihara data yang diperlukan untuk memenuhi persyaratan pelaporan keamanan sistem",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "• Mengamankan akses router\n• disable recursion DNS",
+            "• Buat Graph monitoring, \n• Logging aktivitas penting (Firewall)"
+          ]
+        },
+        {
+          "unitJudul": "Menerapkan Prinsip Keamanan Informasi untuk Penggunaan Jaringan Internet",
+          "elemen": "Mematuhi dan menerapkan kebijakan dan prosedur keamanan informasi yang terkait dengan penggunaan jaringan internet",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menerapkan Prinsip Keamanan Informasi untuk Penggunaan Jaringan Internet",
+          "elemen": "Mengidentifikasi tipe kelemahan dan jenis-jenis serangan dalam jaringan internet",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menerapkan Prinsip Keamanan Informasi untuk Penggunaan Jaringan Internet",
+          "elemen": "Mengaplikasikan penggunaan jaringan internet secara aman",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Lakukan konfigurasi internet gatweway dasar (NAT masquerade, DHCP)"
+          ]
+        },
+        {
+          "unitJudul": "Menerapkan Prinsip Keamanan Informasi pada Transaksi Elektronik",
+          "elemen": "Mengidentifikasikan dan memenuhi kebutuhan terkait kerahasiaan, integritas, bukti dari pengguna dokumen kunci dan kontrak yang diakui",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menerapkan Prinsip Keamanan Informasi pada Transaksi Elektronik",
+          "elemen": "Menetapkan aspek-aspek transaksi",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menerapkan Prinsip Keamanan Informasi pada Transaksi Elektronik",
+          "elemen": "Melaksanakan dan memantau perlindungan keamanan untuk sistem infrastruktur dan penggunaan teknologi informasi sesuai dengan rencana implementasi dan prosedur operasi standar",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "• Buat Graph monitoring, \n• Logging aktivitas penting (Firewall)"
+          ]
+        },
+        {
+          "unitJudul": "Melaksanakan Kebijakan Keamanan Informasi",
+          "elemen": "Mengidentifikasi aset penting dalam organisasi",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Konfig Perangkat jaringan (VLAN, Server)"
+          ]
+        },
+        {
+          "unitJudul": "Melaksanakan Kebijakan Keamanan Informasi",
+          "elemen": "Memproteksi aset penting dalam organisasi",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "• Firewall rule, L2 access port"
+          ]
+        },
+        {
+          "unitJudul": "Melaksanakan Kebijakan Keamanan Informasi",
+          "elemen": "Melakukan pemantauan terhadap aktivitas yang rentan ancaman",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menerapkan Standar-Standar Keamanan Informasi yang Berlaku",
+          "elemen": "Mengidentifikasi standar keamanan informasi (seperti SNI‐ISO 27001, COBIT, dll)",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menerapkan Standar-Standar Keamanan Informasi yang Berlaku",
+          "elemen": "Mengevaluasi komponen pokok standar keamanan untuk menentukan apakah bisa diaplikasikan secara efektif untuk kebutuhan organisasi",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "• Buat Graph monitoring, \n• Logging aktivitas penting (Firewall)"
+          ]
+        },
+        {
+          "unitJudul": "Menerapkan Standar-Standar Keamanan Informasi yang Berlaku",
+          "elemen": "Menganalisa skema akses berbasis peran/tanggung jawab/jabatan untuk implementasi keamanan informasi",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menerapkan Standar-Standar Keamanan Informasi yang Berlaku",
+          "elemen": "Menganalisis dan memilih referensi standar keamanan dalam tingkatan strategis",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Filter rule"
+          ]
+        },
+        {
+          "unitJudul": "Mengaplikasikan Ketentuan/Persyaratan Keamanan Informasi",
+          "elemen": "Mengaplikasikan persyaratan untuk program yang spesifik untuk keamanan lingkungan komputasi guna mengidentifikasi kelemahan/kerentanan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Filter rule"
+          ]
+        },
+        {
+          "unitJudul": "Mengaplikasikan Ketentuan/Persyaratan Keamanan Informasi",
+          "elemen": "Menyediakan masukan tentang hal yang terkait dengan persyaratan keamanan untuk dimasukkan dalam laporan pekerjaan dan dokumen-dokumen pengadaan terkait",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Dokumen Keamanan Informasi"
+          ]
+        },
+        {
+          "unitJudul": "Mengaplikasikan Ketentuan/Persyaratan Keamanan Informasi",
+          "elemen": "Mengumpulkan dan memelihara data yang diperlukan untuk memenuhi persyaratan pelaporan keamanan sistem",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Mengaplikasikan Ketentuan/Persyaratan Keamanan Informasi",
+          "elemen": "Mengindentifikasikan persyaratan keamanan dalam prosedur operasi di lingkungan komputasi",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Mengaplikasikan Ketentuan/Persyaratan Keamanan Informasi",
+          "elemen": "Menyusun persyaratan keamanan untuk perangkat keras, piranti lunak, dan penggunaan layanan yang spesifik untuk program keamanan jaringan",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Mengaplikasikan Ketentuan/Persyaratan Keamanan Informasi",
+          "elemen": "Mengevaluasi dan/atau menyetujui persyaratan keamanan yang relevan terhadap kemampuan teknologi informasi yang baru.",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Mengelola Keamanan Fisik",
+          "elemen": "Menetapkan batas keamanan fisik, dengan kekuatan yang disesuaikan dengan persyaratan keamanan dari aset yang dilindunginya dan hasil dari penilaian risiko",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Mengelola Keamanan Fisik",
+          "elemen": "Menerapkan mekanisme dan prosedur pengamanan terhadap setiap pintu akses dan jendela untuk menghindari akses ilegal",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "• Filter rule\n• Aktivasi HTTPS (self-signed)."
+          ]
+        },
+        {
+          "unitJudul": "Mengelola Keamanan Fisik",
+          "elemen": "Mengatur pemisahan secara fisik antara fasilitas pemrosesan informasi yang dikelola oleh pihak ketiga dan dikelola oleh organisasi",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Melaksanakan Pencatatan Asset",
+          "elemen": "Mencatat dan mengkatalogkan seluruh aset ke dalam sistem manajemen kelemahan/kerentanan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Dokumen Keamanan Informasi"
+          ]
+        },
+        {
+          "unitJudul": "Melaksanakan Pencatatan Asset",
+          "elemen": "Memastikan bahwa seluruh perangkat keras, piranti lunak, data, dan fasilitas‐fasilitas lainnya telah diarsipkan, disanitasikan, atau dibuang sesuai dengan tata cara yang konsisten dengan rencana keamanan dan kebutuhan kemanan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Dokumen Keamanan Informasi"
+          ]
+        },
+        {
+          "unitJudul": "Menyediakan Dukungan Keamanan Bagi Pengguna",
+          "elemen": "Menyediakan dukungan keamanan bagi para pengguna akhir untuk semua sistem operasi, infrastruktur teknologi informasi, perangkat, dan aplikasi",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Dokumen Keamanan Informasi"
+          ]
+        },
+        {
+          "unitJudul": "Menyediakan Dukungan Keamanan Bagi Pengguna",
+          "elemen": "Melaksanakan dukungan keamanan untuk para pelanggan termasuk instalasi, konfigurasi, pembetulan masalah, pemberian bantuan untuk pelanggan, dan juga memberikan pelatihan, sebagai tanggapan dari kebutuhan pelanggan atas sistem teknologi jaringan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Dokumen Keamanan Informasi"
+          ]
+        },
+        {
+          "unitJudul": "Menyediakan Dukungan Keamanan Bagi Pengguna",
+          "elemen": "Menyediakan dukungan bagi para pengguna akhir untuk semua aplikasi yang terkait\nuntuk keamanan sistem jaringan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menyediakan Dukungan Keamanan Bagi Pengguna",
+          "elemen": "Memberikan dukungan untuk keamanan pelayanan pengguna sesuai dengan persyaratan performa yang ada.",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menyediakan Dukungan Keamanan Bagi Pengguna",
+          "elemen": "Memberikan dukungan untuk pengembangan kebijakan, prosedur, dan standar untuk keamanan pelayanan pengguna.",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        }
+      ],
+      "peralatan": [
+        {
+          "nama": "Router                                                    1 buah",
+          "spesifikasi": "Mendukung DHCP Server/Relay Mendukung SNMP (Simple Network Management Protocol) Managed Switch Layer 2 Mendukung VLAN Trunking (802.1Q)"
+        },
+        {
+          "nama": "Switch                       Mendukung Access Port       1 buah",
+          "spesifikasi": "untuk segmentasi VLAN Min. 8 Port Gigabit Ethernet (10/100/1000 Mbps) 1                  2                                   3                   4              5 Prosesor: Minimal 2 core /"
+        },
+        {
+          "nama": "thread atau setara",
+          "spesifikasi": "RAM: Minimal 8 GB Storage: SSD/HDD"
+        },
+        {
+          "nama": "Server                             minimal 500 GB                1 buah",
+          "spesifikasi": "Network Interface: Gigabit Ethernet NIC Sistem Operasi: Linux Server / Windows Server Prosesor: Minimal 1 core /"
+        },
+        {
+          "nama": "thread atau setara",
+          "spesifikasi": "RAM: Minimal 4 GB (disarankan 8 GB)"
+        },
+        {
+          "nama": "Komputer Klien                    Storage: SSD minimal 128      2 buah",
+          "spesifikasi": "GB Network Interface: Gigabit Ethernet (10/100/1000 Mbps) Sesuai"
+        },
+        {
+          "nama": "Patchcore UTP                  Standar CAT5e atau CAT6.",
+          "spesifikasi": "kebutuhan Koneksi yang stabil dengan Sesuai"
+        },
+        {
+          "nama": "Sumber Internet (ISP)          alokasi bandwidth yang",
+          "spesifikasi": "kebutuhan memadai. Resolusi cetak 1200x2400 dpi), kecepatan cetak 10-20 ppm untuk inkjet, konektivitas     Sesuai"
+        },
+        {
+          "nama": "Printer                                                                        Baik",
+          "spesifikasi": "USB/Wi-Fi, dan ukuran kertas     kebutuhan yang didukung (A4, A5, Legal). Sesuai"
+        },
+        {
+          "nama": "Kertas                         A4/F4 HVS putih                                 Baik",
+          "spesifikasi": "kebutuhan"
+        }
+      ],
+      "contohSoal": "SMK XYZ sedang membangun laboratorium jaringan yang aman untuk memisahkan akses\nGuru/Admin, Siswa, dan Server. Namun jaringan yang ada belum memiliki:\n      Segmentasi VLAN.\n      Pengamanan akses antar segmen.\n      Sistem monitoring server & perangkat jaringan.\n      Kebijakan keamanan informasi yang terdokumentasi.\n      Pencatatan aset TI.\n\n\nAkibatnya terjadi beberapa insiden:\n      Upaya brute force login pada router.\n      Situs web sekolah lambat diakses siswa.\n      Tidak ada deteksi dini gangguan server.\n\n\n\n\n Anda ditugaskan sebagai Junior Cyber Security untuk membangun sistem keamanan jaringan\nsekaligus menyediakan monitoring real-time terhadap perangkat dan server.\n\n\nAnda harus melakukan konfigurasi jaringan, layanan server, pengamanan perangkat, serta\npenyusunan dokumen keamanan, dengan ketentuan:\n\n\n1. Topologi Teknis\n      Router sebagai gateway dan firewall.\n      Switch manageable sebagai segmentasi VLAN.\n      Server Linux sebagai DNS, Web Server, dan Monitoring Server.\n\n\n2. Rincian Teknis\n   VLAN\n    VLAN       Nama               Network               Gateway\n    10         Guru_Admin         192.168.10.0/24       192.168.10.1\n    20         Siswa              192.168.20.0/24       192.168.20.1\n    30         Server             192.168.30.0/24       192.168.30.1\n\n   Server Linux (Static)\n      IP: 192.168.30.10/24\n      DNS + Web + Monitoring\n\n\n   Domain\n      lab-smk.xyz\nPeserta melakukan langkah-langkah berikut:\nKONFIGURASI PERANGKAT\n1. Konfigurasi Router\n      Buat VLAN 10, 20, 30 pada interface trunk (ether2).\n      Atur pengelamatan IP:\n           o    192.168.10.1/24\n           o    192.168.20.1/24\n           o    192.168.30.1/24\n      Buat DHCP Server untuk VLAN 10 & 20.\n      Buat NAT Masquerade untuk akses internet.\n\n\n2. Konfigurasi Switch Manageable\n\n\n\n\n       Membuat VLAN 10, 20, 30 di switch.\n\n\n3. Konfigurasi Server Linux\n   DNS Server\n      Membuat zone lab-smk.xyz\n      Record:\n                     lab-smk.xyz    A 192.168.30.10\n                     www            A 192.168.30.10\n                     monitor        A 192.168.30.10\n   Web Server\n      Menampilkan halaman web sederhana.\n\n\n   Monitoring Server\n      Install Zabbix/Prometheus/Cacti.\n\n\n\n\nHARDENING SISTEM\n4. Pada perangkat router:\n       a. buat firewall untuk blok VLAN 20 akses ke VLAN 10.\n       b. buat firewall untuk izinkan VLAN 30 akses ke VLAN 10\n       c. buat firewall untuk mengamankan brute-force login.\n       d. buat firewall untuk mencatat Logging aktivitas penting.\n       e. Amankan akses router (SSH/Winbox hanya dari VLAN 10/30).\n\n\n5. Pada perangkat switch:\n           a. konfigurasi port trunk ke router.\n           b. Mengonfigurasi access port:\n                 -     Port 2–3 → VLAN 10\n                 -     Port 4–7 → VLAN 20\n                 -     Port 8 → VLAN 30 (server)\n6. Pada perangkat server :\n           a. Amankan layanan DNS (disable recursion untuk VLAN 20)\n           b. Aktivasi layanan web agar support HTTPS (self-signed).\n           c. Pada layanan monitoring, tambahkan host: router dan server, buat graph 1 item CPU atau\n              Memory\n\n\n\n\n\n DOKUMENTASI KEAMANAN INFORMASI\n   Peserta membuat dokumen:\n   1. Hasil Pekerjaan meliputi screenshoot hasil pengujian\n              VLAN berfungsi dan saling terisolasi.\n              VLAN 20 tidak bisa akses VLAN 10.\n              VLAN 30 dapat berkomunikasi dengan VLAN 10\n              Domain lab-smk.xyz dapat diakses Web monitoring dapat dibuka via HTTPS.\n              Sistem Monitoring Real-Time Aktif menampilkan Router dan server muncul di\n               dashboard monitoring.\n              Pengamanan Router & Server sudah sesuai standar berupa Firewall bekerja efektif,\n               Logging keamanan aktif.\n   2. Kebijakan Keamanan Informasi\n               o   Password policy\n               o   Pembagian akses VLAN\n               o   Kebijakan penggunaan internet\n               o   Kebijakan backup konfigurasi\n   3. SOP Penanganan Insiden\n               o   Tindakan saat terjadi brute-force\n               o   Tindakan saat server down\n               o   Alur eskalasi"
+    },
+    {
+      "id": "P2",
+      "title": "Merancang arsitektur, layanan, perangkat lunak dan sarana pada jaringan private cloud",
+      "jabatanKerja": "Junior Cloud Engineer",
+      "skema": "Skema Sertifikasi Okupasi Junior Cloud Engineer dan SKKNI Nomor 102 TAHUN 2023",
+      "alokasiWaktu": "8 jam",
+      "kode": "KM25.4.2.1",
+      "units": [
+        {
+          "kode": "J.63HOS00.010.2",
+          "judul": "Membangun Topologi Jaringan"
+        },
+        {
+          "kode": "J.63HOS00.013.2",
+          "judul": "Menerapkan Rancangan Adaptasi untuk Deployment di Sistem Cloud"
+        },
+        {
+          "kode": "J.63HOS00.008.2",
+          "judul": "Membangun Virtualisasi Sesuai Kebutuhan Organisasi pada Public/Private/Hybrid/Sovereign Cloud"
+        },
+        {
+          "kode": "J.63HOS00.015.2",
+          "judul": "Melakukan Aktivitas Rutin pada IaaS, PaaS, dan SaaS"
+        }
+      ],
+      "elements": [
+        {
+          "unitJudul": "Membangun Topologi Jaringan",
+          "elemen": "Membuat jaringan sesuai dengan topologi jaringan cloud yang dipilih",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "1. Buat dan terapkan jaringan sesuai topologi jaringan cloud dengan ketentuan:"
+          ]
+        },
+        {
+          "unitJudul": "Membangun Topologi Jaringan",
+          "elemen": "Menguji implementasi topologi jaringan cloud",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Membangun Topologi Jaringan",
+          "elemen": "Mendokumentasikan implementasi topologi jaringan",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menerapkan Rancangan Adaptasi untuk Deployment di Sistem Cloud",
+          "elemen": "Melakukan adaptasi perangkat lunak sesuai dengan deployment environment",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "3. Lakukan adaptasi perangkat lunak sesuai dengan deployment environment untuk menjalankan layanan cloud"
+          ]
+        },
+        {
+          "unitJudul": "Menerapkan Rancangan Adaptasi untuk Deployment di Sistem Cloud",
+          "elemen": "Menguji perangkat lunak yang dikembangkan sesuai dengan skenario",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "4. Uji perangkat lunak (LMS)"
+          ]
+        },
+        {
+          "unitJudul": "Menerapkan Rancangan Adaptasi untuk Deployment di Sistem Cloud",
+          "elemen": "Mendokumentasikan pengembangan perangkat lunak sesuai\ndengan deployment environment",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Membangun Virtualisasi Sesuai Kebutuhan Organisasi pada Public/Private/Hybrid/Sovereign Cloud",
+          "elemen": "Menerapkan virtualisasi sesuai dengan rancangan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "1. Buat dan terapkan jaringan sesuai topologi jaringan cloud dengan ketentuan:"
+          ]
+        },
+        {
+          "unitJudul": "Membangun Virtualisasi Sesuai Kebutuhan Organisasi pada Public/Private/Hybrid/Sovereign Cloud",
+          "elemen": "Menguji implementasi virtualisasi",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "2. Uji performa dari implementasi virtualisasi"
+          ]
+        },
+        {
+          "unitJudul": "Membangun Virtualisasi Sesuai Kebutuhan Organisasi pada Public/Private/Hybrid/Sovereign Cloud",
+          "elemen": "Mendokumentasikan implementasi virtualisasi",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Melakukan Aktivitas Rutin pada IaaS, PaaS, dan SaaS",
+          "elemen": "Mengidentifikasi objek pengelolaan",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Melakukan Aktivitas Rutin pada IaaS, PaaS, dan SaaS",
+          "elemen": "Mengoperasikan sistem cloud",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "5. Operasikan Sistem Cloud (Aktivitas Berkala dan Insidental)"
+          ]
+        },
+        {
+          "unitJudul": "Melakukan Aktivitas Rutin pada IaaS, PaaS, dan SaaS",
+          "elemen": "Mendokumentasikan aktivitas rutin pada sistem cloud",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        }
+      ],
+      "peralatan": [
+        {
+          "nama": "Router                        Routing                      1 buah",
+          "spesifikasi": "Fitur Firewall Mendukung DHCP Server/Relay Minimal 8 Port"
+        },
+        {
+          "nama": "Switch                                                     1 buah",
+          "spesifikasi": "Speed 10/100/1000 Mbps 1                 2                                     3                    4                   5 Prosesor: Minimal 2 core / 8 thread atau setara RAM: Minimal 8 GB Storage: SSD/HDD minimal"
+        },
+        {
+          "nama": "Server                              500 GB                          1 buah",
+          "spesifikasi": "Network Interface: Gigabit Ethernet NIC Sistem Operasi: Proxmox/ESXi Prosesor: Min. 1 core / 2 thread atau setara RAM: Minimal 4 GB (disarankan 8 GB)"
+        },
+        {
+          "nama": "Komputer Klien                                                      2 buah",
+          "spesifikasi": "Storage: SSD minimal 128 GB Network Interface: 10/100/1000 Mbps Minimal 1 meter, standar            Sesuai"
+        },
+        {
+          "nama": "Patchcord",
+          "spesifikasi": "CAT5e atau CAT6.                  kebutuhan Koneksi yang stabil dengan Sesuai"
+        },
+        {
+          "nama": "Sumber Internet (ISP)           alokasi bandwidth yang",
+          "spesifikasi": "kebutuhan memadai. ISO Sistem Operasi berbasis"
+        },
+        {
+          "nama": "Aplikasi/Material                  Opensource                       1 buah",
+          "spesifikasi": "Aplikasi LMS Resolusi cetak 1200x2400 dpi), kecepatan cetak 10-20 ppm Sesuai"
+        },
+        {
+          "nama": "Printer                         untuk inkjet, konektivitas",
+          "spesifikasi": "kebutuhan USB/Wi-Fi, dan ukuran kertas yang didukung (A4, A5, Legal). Sesuai"
+        },
+        {
+          "nama": "Kertas                          A4/F4 HVS putih",
+          "spesifikasi": "kebutuhan"
+        }
+      ],
+      "contohSoal": "Suatu instansi Pendidikan berencana mengimplementasikan sistem pembelajaran daring berbasis\ncloud      computing      agar   guru     dan     siswa   dapat     mengakses    aplikasi    dari    mana   saja.\nKamu ditugaskan sebagai Junior Cloud Engineer untuk merancang, membangun, dan menguji\nlingkungan private cloud sederhana yang terdiri dari beberapa mesin virtual saling terhubung dan\nberfungsi sebagai server. Sistem cloud yang akan kamu bangun mencakup:\n   Infrastruktur virtual menggunakan mesin virtual berbasis layanan private cloud.\n   Platform layanan web dan database.\n   Aplikasi Learning Management System (LMS) berbasis web (Moodle).\n\n\nTugas Anda sebagai Junior Cloud Engineer adalah merancang dan membangun jaringan cloud\nmenggunakan layanan virtualisasi.\n\n\n\n\n\n 1. Terapkan layanan platform dan aplikasi web pada server cloud.\n2. Uji performa, reliabilitas, dan integrasi antar layanan.\n3. Lakukan aktivitas berkala berupa backup dan restore data layanan cloud.\n4. Lakukan aktivitas insidental berupa patching, update, atau upgrade pada sistem cloud.\n5. Dokumentasikan seluruh hasil implementasi dan pengujian secara lengkap.\n\n\nLangkah kerja\n1. Buat dan terapkan jaringan sesuai topologi jaringan cloud dengan ketentuan:\n     a. Buat mesin virtual untuk:\n                        VM Web Server                  VM Database Server\n                  Hostname: web-xx                  Hostname: db-xx\n                  IP: 192.168.xx.2/29               IP: 192.168.xx.3/29\n                  RAM/CPU: 2GB/1CPU                 RAM/CPU: 2GB/1CPU\n           -       Atur jaringan virtual antar mesin (gunakan mode Bridge).\n           -       Install sistem operasi server (Ubuntu/Debian) pada setiap VM.\n     b. Konfigurasi Router\n                  Konfigurasi IP addressing dengan topologi yang sudah ditentukan :\n                        IP internet dari ISP : 172.16.100.xx/24\n                        IP ether ke Proxmox : 192.168.xx.1/29\n                        IP Lokal ke int-client : 192.168.100.1/24\n                        Internet gateway : Ya\n                        DHCP Server untuk akses ke jaringan int-client\n                  Atur firewall agar jaringan luar dapat mengakses layanan LMS dengan akses IP\n                   172.16.100.xx:9090\n     c. Konfigurasi PC (int-client)\n                  IP: DHCP\n     d. Konfigurasi PC (ext-client)\n                  IP: 172.16.100.100+xx/24\n\n\n    xx : nomor absen peserta\n\n\n2. Uji performa dari implementasi virtualisasi dengan:\n     a. Pastikan setiap VM memiliki alokasi CPU, RAM, dan penyimpanan yang sesuai.\n     b. Jalankan semua VM secara bersamaan dan periksa performa sistem host.\n     a. Catat hasil pengujian kinerja dalam bentuk screenshoot penggunaan CPU, memori, uptime.\n\n\n\n\n      b. Uji konektivitas antar VM dengan perintah ping atau ssh.\n3. Lakukan adaptasi perangkat lunak sesuai dengan deployment environment untuk menjalankan\n    layanan cloud dengan melakukan:\n     a. Install web server (Apache/Nginx) dan database (MySQl/Postgresql) sesuai VM.\n     b. Konfigurasi layanan web server dan database agar dapat diakses dari client.\n     c. Unduh dan install aplikasi Moodle.\n     d. Sesuaikan pengaturan database, nama host, dan direktori web.\n     e. Akses aplikasi dari browser client menggunakan alamat IP server.\n4. Uji perangkat lunak (LMS) dengan melakukan tes fungsi login, pembuatan/pengisian konten\n    sederhana, atau akses halaman utama. Dan pastikan layanan LMS dapat diakses di alamat\n    http://192.168.xx.2 untuk int-client dan http://172.16.100.xx:9090 untuk ext-client\n5. Operasikan Sistem Cloud (Aktivitas Berkala dan Insidental)\n     a. Aktivitas Berkala – Backup\n              Lakukan backup data atau konfigurasi dari masing-masing layanan server berupa\n               backup database dan file konfigurasi web server (contoh: /etc/apache2/*). Kemudian\n               kompres dengan nama backup_date.tar dan jadwalkan backup secara otomatis\n               menggunakan cronjob setiap 1 hari sekali dan simpan hasil backup di direktori /backup.\n     b. Aktivitas Insidental – patching, update, upgrade\n              Lakukan patching pada sistem operasi atau layanan (contoh: update paket keamanan).\n              Jalankan update untuk memperbarui perangkat lunak layanan pendukung server.\n              Lakukan upgrade versi aplikasi atau fitur (contoh: memperbarui Moodle ke versi\n               terbaru).\n              Catat versi sebelum dan sesudah perubahan, serta hasil pengujian setelah\n               patch/update/upgrade pada dokumen teknis.\n\n\nDokumentasikan hasil pekerjaan (Dokumentasi Teknis)\n   1. Tulis langkah konfigurasi utama (instalasi, IP, testing).\n   2. Lampirkan tangkapan layar hasil pengujian jaringan, aplikasi, dan virtualisasi.\n   3. Cetak dokumen teknis dan serahkan laporan dokumentasi lengkap kepada asesor."
+    },
+    {
+      "id": "P3",
+      "title": "Pemasangan Dan Pengukuran Link Komunikasi Fiber Optik Antar Dua Gedung Untuk Layanan Internet",
+      "jabatanKerja": "Junior Teknisi Instalasi dan Aktivasi",
+      "skema": "Skema Sertifikasi Okupasi Junior Teknisi Instalasi dan Aktivasi dan SKKNI Nomor 101 Tahun 2018",
+      "alokasiWaktu": "8 jam",
+      "kode": "KM25.4.2.1",
+      "units": [
+        {
+          "kode": "J.61IFO00.002.2",
+          "judul": "Menerapkan Prosedur Keselamatan dan Kesehatan Kerja (K3)"
+        },
+        {
+          "kode": "J.61IFO00.004.2",
+          "judul": "Membuat Laporan Tertulis"
+        },
+        {
+          "kode": "J.61IFO00.008.2",
+          "judul": "Memasang Kabel Fiber Optik Ruangan/Gedung"
+        },
+        {
+          "kode": "J.61IFO00.012.2",
+          "judul": "Mengoperasikan Power Meter"
+        },
+        {
+          "kode": "J.61IFO00.013.2",
+          "judul": "Memasang Konektor Fiber Optik"
+        },
+        {
+          "kode": "J.61IFO00.014.2",
+          "judul": "Melaksanakan Penyambungan Fiber Optik dengan Fusion Splice"
+        },
+        {
+          "kode": "J.61IFO00.015.2",
+          "judul": "Melaksanakan Penyambungan Fiber Optik dengan Mechanical Splice"
+        },
+        {
+          "kode": "J.61IFO00.016.2",
+          "judul": "Mengoperasikan OTDR (Optical Time Domain Reflektometer)"
+        }
+      ],
+      "elements": [
+        {
+          "unitJudul": "Menerapkan Prosedur Keselamatan dan Kesehatan Kerja (K3)",
+          "elemen": "Mengikuti prosedur Keselamatan dan Kesehatan Kerja (K3) di tempat kerja",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": [
+            "Ikuti prosedur Keselamatan dan Kesehatan Kerja (K3) di tempat kerja."
+          ]
+        },
+        {
+          "unitJudul": "Menerapkan Prosedur Keselamatan dan Kesehatan Kerja (K3)",
+          "elemen": "Memelihara keselamatan diri",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": [
+            "Pelihara keselamatan diri selama melakukan pekerjaan."
+          ]
+        },
+        {
+          "unitJudul": "Menerapkan Prosedur Keselamatan dan Kesehatan Kerja (K3)",
+          "elemen": "Mengkomunikasikan prosedur K3",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": [
+            "Komunikasikan prosedur K3 kepada seluruh anggota tim kerja."
+          ]
+        },
+        {
+          "unitJudul": "Membuat Laporan Tertulis",
+          "elemen": "Merencanakan pembuatan laporan",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": [
+            "Rencanakan pembuatan laporan sesuai kebutuhan pekerjaan."
+          ]
+        },
+        {
+          "unitJudul": "Membuat Laporan Tertulis",
+          "elemen": "Menulis laporan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Tulis laporan berdasarkan hasil kegiatan yang telah dilakukan."
+          ]
+        },
+        {
+          "unitJudul": "Membuat Laporan Tertulis",
+          "elemen": "Menyerahkan laporan",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": [
+            "Serahkan laporan kepada atasan atau pihak yang berwenang."
+          ]
+        },
+        {
+          "unitJudul": "Memasang Kabel Fiber Optik Ruangan/Gedung",
+          "elemen": "Merencanakan pemasangan",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": [
+            "Rencanakan pemasangan sesuai jalur dan kebutuhan instalasi."
+          ]
+        },
+        {
+          "unitJudul": "Memasang Kabel Fiber Optik Ruangan/Gedung",
+          "elemen": "Mempersiapkan kabel fiber optik dan peralatan pendukung",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Persiapkan kabel fiber optik dan peralatan pendukung sebelum pemasangan."
+          ]
+        },
+        {
+          "unitJudul": "Memasang Kabel Fiber Optik Ruangan/Gedung",
+          "elemen": "Melakukan pemasangan kabel fiber optik",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Lakukan pemasangan kabel fiber optik sesuai prosedur standar."
+          ]
+        },
+        {
+          "unitJudul": "Memasang Kabel Fiber Optik Ruangan/Gedung",
+          "elemen": "Mengevaluasi hasil pemasangan kabel fiber optik",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Evaluasi hasil pemasangan kabel fiber optik untuk memastikan kualitasnya."
+          ]
+        },
+        {
+          "unitJudul": "Memasang Kabel Fiber Optik Ruangan/Gedung",
+          "elemen": "Membuat laporan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Buat laporan hasil pemasangan sesuai format yang ditentukan.",
+            "Buat laporan berdasarkan hasil pengukuran yang diperoleh.",
+            "Buat laporan hasil penyambungan sesuai ketentuan.",
+            "Buat laporan hasil pengukuran OTDR secara lengkap."
+          ]
+        },
+        {
+          "unitJudul": "Mengoperasikan Power Meter",
+          "elemen": "Mempersiapkan power meter dan peralatan penunjang lainnya",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Persiapkan power meter dan peralatan penunjang lainnya sebelum pengukuran."
+          ]
+        },
+        {
+          "unitJudul": "Mengoperasikan Power Meter",
+          "elemen": "Melakukan pengukuran",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Lakukan pengukuran menggunakan alat yang telah disiapkan."
+          ]
+        },
+        {
+          "unitJudul": "Mengoperasikan Power Meter",
+          "elemen": "Merapikan dan membersihkan tempat kerja",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Rapikan dan bersihkan tempat kerja setelah pengukuran dilakukan.",
+            "Rapikan dan bersihkan tempat kerja setelah penyambungan selesai.",
+            "Rapikan dan bersihkan tempat kerja setelah pengukuran OTDR."
+          ]
+        },
+        {
+          "unitJudul": "Mengoperasikan Power Meter",
+          "elemen": "Membuat laporan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Memasang Konektor Fiber Optik",
+          "elemen": "Mempersiapkan kabel fiber optik yang akan dipasang konektor",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Persiapkan kabel fiber optik yang akan dipasang konektor."
+          ]
+        },
+        {
+          "unitJudul": "Memasang Konektor Fiber Optik",
+          "elemen": "Melakukan pemasangan konektor fiber optik",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Pasang konektor fiber optik sesuai prosedur terminasi."
+          ]
+        },
+        {
+          "unitJudul": "Memasang Konektor Fiber Optik",
+          "elemen": "Mengevaluasi hasil pemasangan konektor",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Evaluasi hasil pemasangan konektor untuk memastikan kualitas sambungan."
+          ]
+        },
+        {
+          "unitJudul": "Memasang Konektor Fiber Optik",
+          "elemen": "Merapikan dan membersihkan tempat",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Rapikan dan bersihkan tempat setelah pemasangan konektor."
+          ]
+        },
+        {
+          "unitJudul": "Melaksanakan Penyambungan Fiber Optik dengan Fusion Splice",
+          "elemen": "Menyiapkan pekerjaan penyambungan fiber optik",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Siapkan pekerjaan penyambungan fiber optik sesuai kebutuhan."
+          ]
+        },
+        {
+          "unitJudul": "Melaksanakan Penyambungan Fiber Optik dengan Fusion Splice",
+          "elemen": "Melakukan penyambungan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Lakukan penyambungan fiber optik dengan teknik yang benar."
+          ]
+        },
+        {
+          "unitJudul": "Melaksanakan Penyambungan Fiber Optik dengan Fusion Splice",
+          "elemen": "Mengevaluasi hasil penyambungan fiber optik",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Evaluasi hasil penyambungan fiber optik untuk memastikan nilai loss sesuai standar."
+          ]
+        },
+        {
+          "unitJudul": "Melaksanakan Penyambungan Fiber Optik dengan Mechanical Splice",
+          "elemen": "Menyiapkan pekerjaan penyambungan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Siapkan pekerjaan penyambungan sebelum memulai proses splicing."
+          ]
+        },
+        {
+          "unitJudul": "Melaksanakan Penyambungan Fiber Optik dengan Mechanical Splice",
+          "elemen": "Melaksanakan pekerjaan penyambungan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Laksanakan pekerjaan penyambungan sesuai prosedur teknis."
+          ]
+        },
+        {
+          "unitJudul": "Melaksanakan Penyambungan Fiber Optik dengan Mechanical Splice",
+          "elemen": "Merapikan dan membersihkan tempat kerja",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Melaksanakan Penyambungan Fiber Optik dengan Mechanical Splice",
+          "elemen": "Membuat laporan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Mengoperasikan OTDR (Optical Time Domain Reflectometer)",
+          "elemen": "Mempersiapkan pengoperasian OTDR",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Persiapkan pengoperasian OTDR sebelum melakukan pengukuran."
+          ]
+        },
+        {
+          "unitJudul": "Mengoperasikan OTDR (Optical Time Domain Reflectometer)",
+          "elemen": "Melakukan pengukuran dengan OTDR",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Lakukan pengukuran dengan OTDR sesuai parameter yang ditentukan."
+          ]
+        },
+        {
+          "unitJudul": "Mengoperasikan OTDR (Optical Time Domain Reflectometer)",
+          "elemen": "Merapikan dan membersihkan tempat kerja",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Mengoperasikan OTDR (Optical Time Domain Reflectometer)",
+          "elemen": "Membuat laporan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": []
+        }
+      ],
+      "peralatan": [
+        {
+          "nama": "Stripper                      Untuk kabel single mode dan multimode            2 buah",
+          "spesifikasi": "Presisi tinggi, untuk jenis konektor yang umum"
+        },
+        {
+          "nama": "Cleaver                                                                      2 buah",
+          "spesifikasi": "(SC, LC, FC) Fiber Optic Splicing        Tipe core alignment, untuk single mode dan 3.                                                                                  1 unit Machine (Fusion Splicer)    multimode FO Connector Crimping       Sesuai dengan jenis konektor yang digunakan 4.                                                                                   2 set Tool                        (contoh: untuk konektor SC/APC) Fiber Optic Visual Fault    Laser merah, untuk pengecekan continuity dan 5.                                                                                  2 buah Locator (VFL)               menemukan fault Fiber Optic Power Meter     Dua perangkat terpisah atau satu set, panjang 6.                                                                                   1 set & Light Source              gelombang 1310nm & 1550nm Fiber Optic Inspection   Probesi 200x atau 400x, dengan adapter untuk 7.                                                                             1 buah Microscope (opsional)    berbagai jenis konektor Kabel Tester / OTDR      Untuk pengukuran loss dan karakteristik kabel 8.                                                                              1 unit (Opsional)               yang lebih mendalam Tang potong, tang kombinasi, obeng set"
+        },
+        {
+          "nama": "Tool kit                                                                  2 set",
+          "spesifikasi": "(plus/minus), cutter Sarung tangan beralas halus, kacamata safety,    4 set"
+        },
+        {
+          "nama": "Alat Keselamatan (APD)",
+          "spesifikasi": "masker debu (opsional)"
+        },
+        {
+          "nama": "One click cleaner          Standar                                          1 buah",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Round cutter               Standar                                          1 buah",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Gergaji besi               Standar                                          1 buah",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Pig tail                   SM                                              24 Core",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Adaptor Optic              SC-SC                                            1 buah",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Joint closure              12 core                                           1 set",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Flexible tube              Standar                                         1 meter",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Isolasi / Lakban           Hitam                                            1 buah",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Laptop/Komputer            Minimal Core i3, 8/256GB                         1 unit",
+          "spesifikasi": "B. BAHAN HABIS PAKAI (CONSUMABLES) Single Mode (SMF) dan/atau Multimode"
+        },
+        {
+          "nama": "Kabel FO G.657A1                                                          50 meter",
+          "spesifikasi": "(MMF), jenis indoor/outdoor Jenis SC/PC, LC/PC, atau yang umum"
+        },
+        {
+          "nama": "Konektor Fiber Optik                                                      20 buah",
+          "spesifikasi": "digunakan Protective Heat Shrink"
+        },
+        {
+          "nama": "Untuk melindungi sambungan fusion splice        30 buah",
+          "spesifikasi": "Sleeve Cleaving Blade / Refill"
+        },
+        {
+          "nama": "Pisau cadangan untuk cleaver                     1 pak",
+          "spesifikasi": "untuk Cleaver"
+        },
+        {
+          "nama": "Alcohol                   Isopropil alkohol 96%                           1 botol",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Tissue FO                 Disesuaikan                                      1 pak",
+          "spesifikasi": "Kabel jumper single mode, berbagai panjang"
+        },
+        {
+          "nama": "Fiber Optic Patch Cord                                                    5 buah",
+          "spesifikasi": "(1m, 2m, 5m) Patch Panel / Fiber Optic"
+        },
+        {
+          "nama": "Kotak terminasi untuk 4-8 port                   2 unit",
+          "spesifikasi": "Termination Box"
+        },
+        {
+          "nama": "Duct / Conduit            Pipa fleksibel atau PVC untuk instalasi         5 meter",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Mechanical Splice          Universal type                                   5 set",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Kabel Ties                 Pengikat kabel, ukuran disesuaikan               1 pak",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Alat Tulis Kantor          Ballpoint                                       5 buah",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "P3K                        Kotak Standar                                    1 set",
+          "spesifikasi": ""
+        }
+      ],
+      "contohSoal": "Sebuah perusahaan membutuhkan perluasan jaringan internet dari Gedung A (Server\nRoom) ke Gedung B (Client Office) yang berjarak 150 meter. Sebagai Junior Teknisi Instalasi dan\nAktivasi dalam Jaringan Fiber Optik, Anda ditugaskan untuk melakukan instalasi, terminasi, dan\npengukuran kualitas sambungan fiber optik untuk memastikan layanan berjalan optimal.\n\nLangkah Kerja           :\nPersiapan Alat & Bahan:\n1.     Baca dan Pahami semua instruksi sebelum memulai.\n\n\n 2.      Kenakan APD lengkap: wearpack, sepatu safety, sarung tangan, dan kacamata safety.\n3.      Periksa Kelengkapan: Pastikan Anda memiliki:\n        a.   Kabel fiber optik (indoor & outdoor simulasi)\n        b.   Konektor FC/PC atau SC/PC\n        c.   Fiber stripper, cleaver, fusion splicer\n        d.   Power meter & light source\n        e.   Alcohol dan tissu FO\n        f.   Tool kit (cutter, tang, obeng)\n        g.   Formulir Laporan (untuk diisi di akhir)\n\n\nTAHAP 1: PERSIAPAN DAN KE"
+    },
+    {
+      "id": "P4",
+      "title": "Implementasi Jaringan LAN",
+      "jabatanKerja": "Junior Technical Support",
+      "skema": "Skema Sertifikasi Okupasi Junior Technical Support SKKNI 321 Tahun 2016",
+      "alokasiWaktu": "8 jam",
+      "kode": "KM25.4.2.1",
+      "units": [
+        {
+          "kode": "J.611000.002.01",
+          "judul": "Mengumpulkan Data Peralatan Jaringan Dengan Teknologi yang sesuai"
+        },
+        {
+          "kode": "J.611000.003.02",
+          "judul": "Merancang Topologi Jaringan"
+        },
+        {
+          "kode": "J.611000.004.01",
+          "judul": "Merancang Pengalamatan Jaringan"
+        },
+        {
+          "kode": "J.611000.005.02",
+          "judul": "Menentukan Spesifikasi Perangkat Jaringan"
+        },
+        {
+          "kode": "J.611000.009.02",
+          "judul": "Memasang Kabel Jaringan"
+        }
+      ],
+      "elements": [
+        {
+          "unitJudul": "Mengumpulkan Data Peralatan Jaringan Dengan Teknologi yang sesuai",
+          "elemen": "Membuat daftar teknologi dan perangkat jaringan  saat ini (existing)",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Mengumpulkan Data Peralatan Jaringan Dengan Teknologi yang sesuai",
+          "elemen": "Membuat daftar teknologi yang dapat memperbaiki kinerja jaringan",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Merancang Topologi Jaringan",
+          "elemen": "Menentukan kebutuhan pengguna secara keseluruhan",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Merancang Topologi Jaringan",
+          "elemen": "Membuat spesifikasi topologi jaringan",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Merancang Pengalamatan Jaringan",
+          "elemen": "Mengidentifikasi sistem operasi pada jaringan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Melakukan pengecekan jenis dan versi sistem operasi pada setiap perangkat jaringan untuk memastikan kompatibilitas konfigurasi"
+          ]
+        },
+        {
+          "unitJudul": "Merancang Pengalamatan Jaringan",
+          "elemen": "Membagi alamat jaringan pada perangkat jaringan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Menentukan subnet dan mendistribusikan alamat IP ke setiap perangkat sesuai kebutuhan topologi dan fungsi jaringan"
+          ]
+        },
+        {
+          "unitJudul": "Merancang Pengalamatan Jaringan",
+          "elemen": "Mendokumentasikan pengalamatan jaringan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Mencatat seluruh informasi IP address, subnet, gateway, dan perangkat terkait dalam format dokumentasi yang rapi dan mudah dipahami"
+          ]
+        },
+        {
+          "unitJudul": "Menentukan Spesifikasi Perangkat Jaringan",
+          "elemen": "Mempersiapkan peralatan dan bahan/materi yang diperlukan",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Mengumpulkan seluruh peralatan instalasi dan material jaringan seperti kabel, konektor, dan alat ukur sebelum pekerjaan dimulai."
+          ]
+        },
+        {
+          "unitJudul": "Menentukan Spesifikasi Perangkat Jaringan",
+          "elemen": "Mengumpulkan informasi mengenai perangkat jaringan yang ada di pasaran",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Menentukan Spesifikasi Perangkat Jaringan",
+          "elemen": "Menuliskan spesifikasi perangkat jaringan untuk keperluan pengguna",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Memasang Kabel Jaringan",
+          "elemen": "Merencanakan pengkabelan horizontal",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        },
+        {
+          "unitJudul": "Memasang Kabel Jaringan",
+          "elemen": "Menginstalasi pengkabelan horizontal",
+          "elemenUtama": true,
+          "elemenPendukung": false,
+          "langkahKerja": [
+            "Menarik, menata, dan memasang kabel jaringan dari ruang telekomunikasi menuju area kerja sesuai standar instalasi."
+          ]
+        },
+        {
+          "unitJudul": "Memasang Kabel Jaringan",
+          "elemen": "Membuat dokumentasi pengkabelan",
+          "elemenUtama": false,
+          "elemenPendukung": true,
+          "langkahKerja": []
+        }
+      ],
+      "peralatan": [
+        {
+          "nama": "PC Client/Laptop                                                  5 unit",
+          "spesifikasi": "NIC 10/100Mbps Software design jaringan Monitor14” Minimal memiliki 8 port             2 unit"
+        },
+        {
+          "nama": "Switch",
+          "spesifikasi": "interface"
+        },
+        {
+          "nama": "Kabel UTP                     Cat 5e/6                          100 meter",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Konektor RJ-45                Cat 5e/6                           20 pcs",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Crimping Tool                 Mendukung Konektor RJ45            2 Buah",
+          "spesifikasi": "Mendukung dengan kabel UTP"
+        },
+        {
+          "nama": "Cable Tester                                                     2 Buah",
+          "spesifikasi": "dan Konektor RJ45"
+        },
+        {
+          "nama": "Printer                       Network capable                     1 unit",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "Koneksi Internet              Minimal 5 Mbps                      1 ISP",
+          "spesifikasi": ""
+        },
+        {
+          "nama": "ATK                           Ballpoint                           5 Pcs",
+          "spesifikasi": ""
+        }
+      ],
+      "contohSoal": "Anda ditugaskan sebagai Junior Technical Support di sebuah perusahaan yang baru saja membuka\ncabang kecil dengan 8 karyawan. Perusahaan membutuhkan instalasi jaringan lokal (LAN) untuk\nmendukung kegiatan operasional. Anda diminta untuk merancang dan mengimplementasikan\njaringan tersebut sesuai dengan kebutuhan berikut:\n\n    1. Terdapat 1 server, 2 switch, 8 komputer karyawan, dan 1 printer jaringan.\n    2. Semua perangkat harus dapat saling berkomunikasi dalam satu jaringan.\n    3. Gunakan pengalamatan IP dengan subnet mask yang sesuai.\n    4. Kabel jaringan yang digunakan adalah UTP Cat 5e/6.\n\n\nLangkah Kerja :\n\n\nTAHAP I          : PERENCANAAN & PERSIAPAN\n\n\nLANGKAH 1        : ANALISIS KEBUTUHAN\n   1. Baca soal dengan teliti\n   2. Identifikasi jumlah dan jenis perangkat sesuai topologi yag diberikan.\n   3. Tentukan kebutuhan kabel dan aksesoris\n\n\nLANGKAH 2: BUAT DAFTAR PERALATAN\n\n\n   1. Buatlah tabel yang berisi daftar peralatan yang dibutuhkan dengan spesifikasi yang lebih\n      lengkap (disesuaikan dengan kondisi di sekolah) dari data berikut:\n\n\n\n     No       Nama Peralatan          Jumlah               Spesifikasi Minimal\n\n     1      Router                       1           4 port LAN, support DHCP\n\n     2      Switch                       2           8 port 10/100/1000 Mbps\n\n     3      Kabel UTP                10 meter        Cat 5e/6\n\n     4      Konektor RJ-45            10 buah        Standard\n\n     5      Server                       1           Dual core, 4GB RAM\n\n\n\n      No        Nama Peralatan          Jumlah            Spesifikasi Minimal\n\n     6        Komputer                    8         Windows/Linux, NIC 100 Mbps\n\n     7        Printer                     1         Network capable\n\n\nLANGKAH 3: RANCANG TOPOLOGI\n         Gambar diagram topologi star berdasarkan gambar kerja yang diberikan!\n\n\nTAHAP II: IMPLEMENTASI\n\n\nLANGKAH 4: PASANG KABEL JARINGAN\n\n\n   4.1 Buatlah Kabel Straight-Through (T568B) sesuai kebutuhan, dengan langkah sebagai\n         berikut:\n         1. Siapkan alat\n         2. Kupas jacket kabel\n         3. Urutkan kabel sesuai standar T568B\n         4. Potong rata ujung kabel\n         5. Masukkan ke connector RJ-45\n         6. Lakukan crimping dengan tekanan cukup\n         7. Lakukan pengujian kabel dengan LAN tester\n   4.2 Sesuaikan kabel yang harus dibuat sesuai kebutuhan\n\n\nLANGKAH 5: RANCANG PENGALAMATAN IP\n         Buatlah tabel yang berisikan alokasi pengalamatan IP Address berdasarkan topologi atau\ngambar kerja yang diberikan secara lengkap meliputi: IP Host, IP Network, IP Broadcast, Netmask\ndan juga IP Gateway nya !\n\n\n Nama Perangkat          IP Host (Address)    IP Network IP Broadcast Netmask IP Gateway\n\n\n\n\n\n LANGKAH 6: KONFIGURASI PERANGKAT\n    Masukkan alamat IP pada perangkat\n\n\nLANGKAH 7: MENGHUBUNGKAN PERANGKAT JARINGAN\n   1. Hubungkan semua perangkat sesuai gambar kerja yang diberikan\n   2. Periksa indikator lampu pada perangkat switch dan PC\n   3. Pastikan semua kabel terpasang dengan baik\n\n\nTAHAP 3: PENGUJIAN & DOKUMENTASI\n\n\nLANGKAH 8: TESTING KONEKTIVITAS\nLakukan Test Koneksi Dasar:\n      1. Dari PC1, buka Command Prompt\n      2. Test ping ke Server:\n      3. Test ping ke Printer:\n      4. Test ping antar PC:\n\n\nLANGKAH 9: TROUBLESHOOTING\n   Lakukan troubleshooting jika terdapat masalah berikut:\n      1. Ping antar perangkat tidak berhasil atau gagal\n      2. PC tidak bisa melakukan ping ke server\n\n\nLANGKAH 10: HASIL YANG DIHARAPKAN\n      1. Hasil instalasi baik, dimana kabel rapi dan semua perangkat saling terhubung\n      2. Hasil ping yang sukses\n      3. Semua Konfigurasi IP Benar\n\n\n\n\n\n IV.   GAMBAR KERJA\n\n\n\n\n                         “"
+    }
+  ]
+}

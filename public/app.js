@@ -1,5 +1,5 @@
 /* ============================================================
-   MikroTik Praktik — Guru & Juri AI  (frontend, no build)
+   UKK TKJ 2026 — Platform Latihan & Penilaian  (frontend, no build)
    All state kept here. Only endpoints from the API contract are used.
    ============================================================ */
 
@@ -8,8 +8,9 @@
 
   /* ---------------- State ---------------- */
   const state = {
-    scenarios: [],        // [{ id, title, level, topic, mode, ...full }]
-    templates: [],        // [{ id, title, level, topic }]
+    scenarios: [],        // [{ id, title, level, packageId, ...full }]
+    packages: [],         // [{ id, title, jabatanKerja, skema, ... }]
+    templates: [],        // (unused)
     settings: null,       // { configured, baseURL, model }
     tutorials: [],        // [{ id, title, level, topic, mode, ...full }]
     currentScenario: null, // active scenario object (from generate/select)
@@ -177,15 +178,14 @@
       class: "btn btn--primary open-assess-btn", type: "button",
       onclick: () => activateAndAssess({ id: d.id, tutorial: isTutorial }),
     }, "Buka di Nilai Konfigurasi →");
+    const tags = [el("span", { class: "tag" }, cap(d.level))];
+    if (d.packageId) tags.push(el("span", { class: "tag" }, getPackageLabel(d.packageId)));
+    if (d.mode) tags.push(el("span", { class: "tag tag--mode" }, modeLabel(d.mode)));
     return el("div", { class: "card" },
       el("div", { class: "scenario-head" },
         el("div", {},
-          el("h2", {}, d.title || (isTutorial ? "Tutorial" : "Skenario")),
-          el("div", { class: "tag-row" },
-            el("span", { class: "tag" }, cap(d.level)),
-            el("span", { class: "tag" }, d.topic || "Bebas"),
-            el("span", { class: "tag tag--mode" }, modeLabel(d.mode))
-          ),
+          el("h2", {}, d.title || (isTutorial ? "Jobsheet" : "Skenario")),
+          el("div", { class: "tag-row" }, ...tags),
           el("div", { class: "scenario-id-row" },
             el("span", { class: "scenario-id" }, "ID: " + d.id),
             el("button", { class: "copy-btn", type: "button", onclick: (ev) => copyText(d.id, ev.currentTarget) }, "Salin ID")
@@ -253,32 +253,90 @@
   /* =========================================================
      VIEW 1 — Buat Soal
      ========================================================= */
-  async function loadTemplates() {
-    await populateSelect(
-      $("#gen-topic"),
-      "/api/scenario-templates",
-      "Bebas (ai pilih)",
-      (t) => ({ value: t.title, text: `${t.title} — ${cap(t.level)}` }),
-      "Template"
-    );
+  // Load the UKK TKJ competency packages and populate every package <select>.
+  async function loadPackages() {
+    const targets = [
+      { sel: "#gen-package", empty: "— pilih paket UKK TKJ —" },
+      { sel: "#assess-package", empty: "— pilih paket —" },
+      { sel: "#tut-package", empty: "— pilih paket UKK TKJ —" },
+    ];
+    const clearAll = (msg) => {
+      targets.forEach(({ sel, empty }) => {
+        const s = $(sel); if (!s) return;
+        s.innerHTML = "";
+        s.appendChild(el("option", { value: "" }, empty));
+      });
+      if (msg) toast(msg, "err", "Paket");
+    };
+    try {
+      const res = await fetch("/api/packages");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const list = await res.json();
+      state.packages = Array.isArray(list) ? list : [];
+      targets.forEach(({ sel, empty }) => {
+        const s = $(sel); if (!s) return;
+        s.innerHTML = "";
+        s.appendChild(el("option", { value: "" }, empty));
+        state.packages.forEach((p, i) => {
+          s.appendChild(el("option", { value: p.id }, `P${i + 1} — ${p.title}`));
+        });
+      });
+    } catch (e) {
+      clearAll("Gagal memuat daftar paket dari server.");
+    }
   }
+
+  function getPackageLabel(id) {
+    const p = state.packages.find((x) => x.id === id);
+    if (!p) return id ? String(id) : "—";
+    const i = state.packages.indexOf(p);
+    return `P${i + 1} — ${p.title}`;
+  }
+
+  // Fetch one package's detail and fill the element <select> (value = element index).
+  async function loadPackageElements(packageId, targetSel, emptyLabel) {
+    const target = $(targetSel);
+    target.innerHTML = "";
+    target.appendChild(el("option", { value: "" }, emptyLabel));
+    if (!packageId) return;
+    try {
+      const res = await fetch(`/api/packages/${encodeURIComponent(packageId)}`);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const d = await res.json();
+      const elements = Array.isArray(d.elements) ? d.elements : [];
+      elements.forEach((e, i) => {
+        const unit = e.unitJudul || "";
+        const elemen = e.elemen || `Elemen ${i + 1}`;
+        target.appendChild(el("option", { value: String(i) }, `${unit} — ${elemen}`));
+      });
+    } catch (err) {
+      toast("Gagal memuat elemen kompetensi.", "err", "Elemen");
+    }
+  }
+
+  $("#assess-package").addEventListener("change", (e) => {
+    loadPackageElements(e.target.value, "#assess-element", "— pilih elemen —");
+  });
+  $("#tut-package").addEventListener("change", (e) => {
+    loadPackageElements(e.target.value, "#tut-element", "— pilih elemen —");
+  });
 
   function cap(s) { return String(s || "").charAt(0).toUpperCase() + String(s || "").slice(1); }
 
   $("#form-generate").addEventListener("submit", async (e) => {
     e.preventDefault();
     const btn = $("#btn-generate");
+    const packageId = $("#gen-package").value;
     const level = $("#gen-level").value;
-    const topic = $("#gen-topic").value;        // "" => bebas
-    const mode = $('input[name="mode"]:checked').value;
     const notes = $("#gen-notes").value.trim() || undefined;
+    if (!packageId) { toast("Pilih paket kompetensi dulu.", "err", "Paket kosong"); return; }
 
     try {
       await withButton(btn, "Membuat…", async () => {
         const res = await fetch("/api/scenarios/generate", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ level, topic, mode, notes }),
+          body: JSON.stringify({ packageId, level, notes }),
         });
         let data = {};
         try { data = await res.json(); } catch (_) {}
@@ -292,7 +350,7 @@
         state.currentScenario = existing || data;
 
         renderScenarioResult(data);
-        toast("Skenario berhasil dibuat.", "ok", "Selesai");
+        toast("Skenario praktik berhasil dibuat.", "ok", "Selesai");
       });
     } catch (err) {
       toast("Generate gagal: " + (err.message || "cek koneksi/settings AI"), "err", "Generate gagal");
@@ -321,6 +379,21 @@
     head.insertBefore(sectionBlock("Konteks Bisnis", d.konteksBisnis), openBtn);
     head.insertBefore(sectionBlock("Requirement", d.requirement), openBtn);
     head.insertBefore(sectionBlock("Batasan", d.batasan), openBtn);
+
+    if (Array.isArray(d.langkahKerja) && d.langkahKerja.length) {
+      const ol = el("ol", { class: "checklist" });
+      d.langkahKerja.forEach((step) => {
+        ol.appendChild(el("li", { class: "checklist__item" },
+          el("input", { type: "checkbox", class: "checklist__box" }),
+          el("span", { class: "checklist__text" }, step)
+        ));
+      });
+      head.insertBefore(el("div", { class: "section" },
+        el("div", { class: "section__top" }, el("h4", { class: "section__title" }, "Langkah Kerja")),
+        ol
+      ), openBtn);
+    }
+
     head.insertBefore(el("div", { class: "hidden-note" },
       el("span", { html: '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1 6h2v6h-2V8Zm0 8h2v2h-2v-2Z"/></svg>' }),
       el("span", {}, "Penilaian dan kriteria keberhasilan disimpan tersembunyi di server. Kamu hanya perlu menyelesaikan requirement di atas; juri AI yang akan menilai.")
@@ -404,27 +477,24 @@
     if (!note) return;
     if (state.activeTutorial) {
       note.hidden = false;
-      note.textContent = "Jobsheet aktif: " + state.activeTutorial.title + " — tempel hasil router atau jalankan SSH Live untuk dinilai.";
+      note.textContent = "Jobsheet aktif: " + state.activeTutorial.title + " — tempel hasil perangkat jaringan atau jalankan SSH Live untuk dinilai.";
     } else {
       note.hidden = true;
     }
   }
 
-  function defaultAuditCommands(tut) {
-    const t = (tut && tut.topic ? tut.topic : "").toLowerCase();
-    const base = ["/export terse", "/interface print", "/ip address print", "/ip route print",
-      "/ip firewall filter print", "/ip firewall mangle print", "/queue print", "/system resource print"];
-    if (/hotspot/.test(t)) {
-      return ["/export terse", "/ip hotspot print", "/ip hotspot user print", "/ip hotspot active print",
-        "/ip firewall filter print", "/ip firewall nat print", "/queue print", "/interface print", "/ip address print"];
-    }
-    if (/vlan|segment/.test(t)) {
-      return ["/export terse", "/interface vlan print", "/interface bridge print", "/ip address print", "/ip route print"];
-    }
-    if (/queue|qos|prior/.test(t)) {
-      return ["/export terse", "/queue print", "/queue tree print", "/ip firewall mangle print", "/interface print"];
-    }
-    return base;
+  function defaultAuditCommands() {
+    // Generic TKJ read-only verification commands (vendor-agnostic suggestions).
+    // The user can adjust these; the server only allows read-only commands anyway.
+    return [
+      "show running-config",
+      "display current-configuration",
+      "ip a",
+      "ip route",
+      "ss -tulpn",
+      "systemctl status",
+      "cat /etc/network/interfaces"
+    ];
   }
 
   function prefillSshExtraForTutorial(tut) {
@@ -441,7 +511,9 @@
   /* ---------- SSH Live streaming ---------- */
   $("#form-ssh").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const { scenarioId, tutorialContext } = getAssessmentContext();
+    const ctx = getAssessmentContext();
+    const scenarioId = ctx.scenarioId;
+    const tutorialContext = ctx.tutorialContext;
     const host = $("#ssh-host").value.trim();
     const port = parseInt($("#ssh-port").value, 10) || 22;
     const user = $("#ssh-user").value.trim();
@@ -453,7 +525,7 @@
 
     if (!scenarioId && !extraCommands.length) {
       const msg = state.activeTutorial
-        ? "Jobsheet tidak punya audit command bawaan. Isi Perintah tambahan dengan command READ-ONLY (mis. /export terse) untuk menilai via SSH."
+        ? "Jobsheet tidak punya audit command bawaan. Isi Perintah tambahan dengan command READ-ONLY (mis. show running-config) untuk menilai via SSH."
         : "Pilih skenario (dengan audit command) atau isi Perintah tambahan.";
       toast(msg, "err", "Konteks kosong");
       return;
@@ -494,6 +566,8 @@
             scenarioId, host, port, user,
             auth: { type: authType, password, key },
             extraCommands: extraCommands.length ? extraCommands : undefined,
+            packageId: ctx.packageId,
+            elementIndex: ctx.elementIndex,
           }),
           signal: controller.signal,
         });
@@ -525,9 +599,9 @@
         state.sshContext = { host, output: fullOutput };
         const askBtn = $("#btn-ssh-ask");
         if (askBtn) askBtn.hidden = false;
-        await analyzeAndRender(scenarioId, getAssessMode(), fullOutput, tutorialContext);
+        await analyzeAndRender(ctx, getAssessMode(), fullOutput);
       } else {
-        toast("Tidak ada output yang didapat dari router.", "err", "Kosong");
+        toast("Tidak ada output yang didapat dari perangkat jaringan.", "err", "Kosong");
       }
     } catch (err) {
       if (err.name === "AbortError") {
@@ -553,14 +627,17 @@
   /* ---------- Paste output ---------- */
   $("#form-paste").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const { scenarioId, tutorialContext } = getAssessmentContext();
+    const ctx = getAssessmentContext();
     const output = $("#paste-output").value.trim();
-    if (!scenarioId && !tutorialContext) { toast("Pilih skenario atau jobsheet dulu.", "err", "Konteks kosong"); return; }
-    if (!output) { toast("Tempel hasil output router dulu.", "err", "Output kosong"); return; }
+    if (!ctx.scenarioId && !ctx.tutorialContext && !ctx.packageId) {
+      toast("Pilih skenario, jobsheet, atau paket + elemen kompetensi dulu.", "err", "Konteks kosong");
+      return;
+    }
+    if (!output) { toast("Tempel hasil output perangkat jaringan dulu.", "err", "Output kosong"); return; }
 
     const btn = $("#btn-paste");
     await withButton(btn, "Menilai…", async () => {
-      await analyzeAndRender(scenarioId, getAssessMode(), output, tutorialContext);
+      await analyzeAndRender(ctx, getAssessMode(), output);
     });
   });
 
@@ -574,18 +651,29 @@
     let scenarioId = state.activeScenarioId || sel.value || $("#assess-scenario-id").value.trim();
     const tutorialContext = state.activeTutorial || null;
     if (kind === "tutorial") scenarioId = "";
-    return { scenarioId, tutorialContext };
+    const pkgId = $("#assess-package").value;
+    const elemIdx = $("#assess-element").value;
+    const packageId = (pkgId && elemIdx !== "") ? pkgId : undefined;
+    const elementIndex = (pkgId && elemIdx !== "") ? parseInt(elemIdx, 10) : undefined;
+    return { scenarioId, tutorialContext, packageId, elementIndex };
   }
 
   /* ---------- Analyze + render results ---------- */
-  async function analyzeAndRender(scenarioId, mode, output, tutorialContext) {
+  async function analyzeAndRender(ctx, mode, output) {
     const results = $("#results");
     results.hidden = true;
     try {
       const res = await fetch("/api/assess/paste", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ scenarioId, mode, output, tutorialContext: tutorialContext || undefined }),
+        body: JSON.stringify({
+          scenarioId: ctx.scenarioId || undefined,
+          packageId: ctx.packageId,
+          elementIndex: ctx.elementIndex,
+          mode,
+          output,
+          tutorialContext: ctx.tutorialContext || undefined,
+        }),
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
@@ -667,7 +755,7 @@
 
       l3Box.appendChild(el("div", { class: "warn-note" },
         el("span", { html: '<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z"/></svg>' }),
-        el("span", {}, "Command ini hanya saran — jalankan sendiri di router, audit read-only tidak mengubah apapun.")
+        el("span", {}, "Command ini hanya saran — jalankan sendiri di perangkat jaringan, audit read-only tidak mengubah apapun.")
       ));
 
       l3Box.appendChild(el("p", { class: "hint-block" },
@@ -703,36 +791,30 @@
   }
 
   /* =========================================================
-     VIEW 4 — Tutorial / Latihan
+     VIEW 4 — Jobsheet Latihan
      ========================================================= */
-  async function loadTutorialSources() {
-    await populateSelect(
-      $("#tut-source"),
-      "/api/tutorial-sources",
-      "Bebas (ai pilih)",
-      (x) => ({ value: x.name, text: x.name }),
-      "Sumber"
-    );
-  }
-
   function modeLabel(m) {
-    return m === "gui" ? "GUI Winbox" : m === "cli" ? "CLI" : "Keduanya";
+    return m === "gui" ? "GUI" : m === "cli" ? "CLI" : "Keduanya";
   }
 
   $("#form-tutorial").addEventListener("submit", async (e) => {
     e.preventDefault();
     const btn = $("#btn-tutorial");
+    const packageId = $("#tut-package").value;
+    const elementIndex = $("#tut-element").value;
     const level = $("#tut-level").value;
-    const topic = $("#tut-topic").value.trim();   // "" => bebas
     const mode = $('input[name="tut-mode"]:checked').value;
-    const source = $("#tut-source").value; // "" => none
+    if (!packageId || elementIndex === "") {
+      toast("Pilih paket dan elemen kompetensi dulu.", "err", "Konteks kosong");
+      return;
+    }
 
     try {
       await withButton(btn, "Membuat…", async () => {
         const res = await fetch("/api/tutorials/generate", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ level, topic, mode, source }),
+          body: JSON.stringify({ packageId, elementIndex: parseInt(elementIndex, 10), level, mode }),
         });
         let data = {};
         try { data = await res.json(); } catch (_) {}
@@ -743,7 +825,7 @@
         else Object.assign(existing, data);
 
         renderTutorialResult(data);
-        toast("Tutorial berhasil dibuat.", "ok", "Selesai");
+        toast("Jobsheet latihan berhasil dibuat.", "ok", "Selesai");
       });
     } catch (err) {
       toast("Generate gagal: " + (err.message || "cek koneksi/settings AI"), "err", "Generate gagal");
@@ -776,7 +858,7 @@
         steps.forEach((st) => {
           const li = el("li", { class: "tut-step" });
           if (st.gui) {
-            li.appendChild(el("span", { class: "step-gui-label" }, "Winbox GUI"));
+            li.appendChild(el("span", { class: "step-gui-label" }, "GUI"));
             li.appendChild(el("p", { class: "step-text" }, st.gui));
           }
           if (st.cli) {
@@ -937,9 +1019,9 @@
     if (state.chat.length === 0) {
       let greeting;
       if (seed === "ssh" && state.sshContext && state.sshContext.output) {
-        greeting = `Saya melihat hasil audit SSH langsung dari ${state.sshContext.host || "router"}. Tanya apa saja tentang state router ini — mis. "kenapa Queue Tree VoIP drop?" atau "bagaimana cara fix agar sesuai skenario?"`;
+        greeting = `Saya melihat hasil audit SSH langsung dari ${state.sshContext.host || "perangkat jaringan"}. Tanya apa saja tentang state perangkat ini — mis. "kenapa VLAN SISWA tidak dapat akses internet?" atau "bagaimana cara fix agar sesuai elemen kompetensi?"`;
       } else {
-        greeting = "Halo! Saya asisten AI untuk latihan MikroTik kamu. Tanya apa saja tentang soal, tutorial, atau konfigurasi router — saya tahu konteks yang sedang kamu buka.";
+        greeting = "Halo! Saya asisten AI untuk latihan UKK TKJ kamu. Tanya apa saja tentang soal, jobsheet, atau konfigurasi perangkat jaringan — saya tahu konteks yang sedang kamu buka.";
       }
       state.chat.push({ role: "assistant", content: greeting });
       renderChatHistory();
@@ -975,6 +1057,7 @@
       messages: state.chat.map((m) => ({ role: m.role, content: m.content })),
       context: {
         view: getActiveView(),
+        packageId: $("#gen-package").value || $("#tut-package").value || $("#assess-package").value || null,
         scenario: state.currentScenario || null,
         tutorial: (state.tutorials && state.tutorials.length)
           ? state.tutorials[state.tutorials.length - 1]
@@ -1027,20 +1110,7 @@
      Boot
      ========================================================= */
   async function init() {
-    await loadScenarioList();
-    await Promise.allSettled([loadTemplates(), loadSettings(), loadTutorialSources()]);
-  }
-
-  async function loadScenarioList() {
-    try {
-      const res = await fetch("/api/scenarios");
-      if (res.ok) {
-        const list = await res.json();
-        list.forEach((m) => {
-          if (!state.scenarios.find((s) => s.id === m.id)) state.scenarios.push(m);
-        });
-      }
-    } catch (_) { /* list unavailable — dropdown stays empty until a scenario is generated */ }
+    await Promise.allSettled([loadPackages(), loadSettings()]);
     refreshScenarioOptions();
   }
 

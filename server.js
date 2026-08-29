@@ -2,6 +2,7 @@ const express = require('express');
 const cookieParser = require('cookie-parser');
 const path = require('path');
 const materials = require('./src/materials');
+const packages = require('./src/packages');
 const store = require('./src/store');
 const llm = require('./src/llm');
 const ssh = require('./src/ssh');
@@ -65,7 +66,18 @@ app.post('/api/settings', (req, res) => {
   res.json({ ok: true, expiresAt: payload.issuedAt + store.EXPIRY_MS });
 });
 
-// ---- Scenario templates (from bank-skenario) ----
+// ---- Packages (official UKK TKJ 2026 competency data) ----
+app.get('/api/packages', (req, res) => {
+  res.json(packages.listPackages());
+});
+
+app.get('/api/packages/:id', (req, res) => {
+  const pkg = packages.getPackage(req.params.id);
+  if (!pkg) return res.status(404).json({ error: 'Paket tidak ditemukan.' });
+  res.json(pkg);
+});
+
+// ---- Scenario templates (legacy topic dropdown; now returns package list) ----
 app.get('/api/scenario-templates', (req, res) => {
   res.json(materials.scenarioTemplates());
 });
@@ -87,9 +99,6 @@ app.get('/api/scenarios/:id', (req, res) => {
 app.get('/api/scenarios', (req, res) => {
   res.json(store.scenarios.list());
 });
-
-// ---- Tutorial / Latihan sources (jobsheet PDFs) ----
-app.get('/api/tutorial-sources', (req, res) => res.json(tutorial.listSources()));
 
 // ---- Generate tutorial ----
 app.post('/api/tutorials/generate', asyncHandler(async (req, res) => {
@@ -155,8 +164,8 @@ app.post('/api/assess/ssh', async (req, res) => {
 
 // ---- Assess via pasted output ----
 app.post('/api/assess/paste', asyncHandler(async (req, res) => {
-  const { scenarioId, mode, output, tutorialContext } = req.body || {};
-  const result = await assess.analyze({ scenarioId, mode, output, tutorialContext, settings: req.llmSettings });
+  const { packageId, elementIndex, scenarioId, mode, output, tutorialContext } = req.body || {};
+  const result = await assess.analyze({ packageId, elementIndex, scenarioId, mode, output, tutorialContext, settings: req.llmSettings });
   res.json(result);
 }));
 
@@ -176,8 +185,7 @@ const PORT = process.env.PORT || 4000;
 // On Vercel this module is required by api/[[...slug]].js — don't bind a port there.
 if (require.main === module) {
   app.listen(PORT, () => {
-    console.log('MikroTik Guru & Juri AI listening on http://localhost:' + PORT);
-    console.log('Skill dir:', materials.SKILL_DIR);
+    console.log('UKK TKJ 2026 Platform listening on http://localhost:' + PORT);
   });
 }
 

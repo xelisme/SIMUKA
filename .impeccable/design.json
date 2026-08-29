@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-08-27T00:10:00.000Z",
-  "title": "Design System: MikroTik Praktik — Guru & Juri AI",
+  "title": "Design System: UKK TKJ 2026 — Platform Latihan & Penilaian",
   "extensions": {
     "colorMeta": {
       "primary": { "role": "primary", "displayName": "Ruangguru Orange", "canonical": "#f26d0f", "tonalRamp": ["#5e2305", "#8a3508", "#f26d0f", "#f5822f", "#f89a55", "#fbb47e", "#fdd0a8", "#fdeee2"] },
@@ -120,7 +120,7 @@
     ],
     "narrative": {
       "northStar": "The Friendly Belajar Bench (Ruangguru-inspired)",
-      "overview": "A welcoming, high-energy learning surface where students practice real MikroTik configs with a calm safety net. Borrows the friendly, student-first language of Indonesia's favorite belajar platform: vibrant orange as the action color, a confident blue as the learning companion, white/very-light surfaces, Inter throughout, and pill-shaped rounded components that feel approachable. The read-only promise stays visible (a clear READ-ONLY banner on every assessment), but the mood is encouraging and energetic — learning should feel inviting, not clinical. The system is student-first: big friendly CTAs, rounded card-based content, and the AI assistant signalled with the orange accent so help is always one tap away.",
+      "overview": "A welcoming, high-energy learning surface where students practice real TKJ praktik jaringan (switch, router, server, fiber optik) with a calm safety net. Borrows the friendly, student-first language of Indonesia's favorite belajar platform: vibrant orange as the action color, a confident blue as the learning companion, white/very-light surfaces, Inter throughout, and pill-shaped rounded components that feel approachable. The read-only promise stays visible (a clear READ-ONLY banner on every assessment), but the mood is encouraging and energetic — learning should feel inviting, not clinical. The system is student-first: big friendly CTAs, rounded card-based content, and the AI assistant signalled with the orange accent so help is always one tap away.",
       "keyCharacteristics": [
         "Vibrant orange (#f26d0f) primary on white/light-blue surfaces; blue (#007bff) as the learning companion.",
         "Friendly & high-energy: Inter, pill buttons (100px), rounded 12px cards, soft shadows.",

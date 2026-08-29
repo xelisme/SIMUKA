@@ -1,5 +1,5 @@
 /* ============================================================
-   MikroTik Praktik — Guru & Juri AI
+   UKK TKJ 2026 — Platform Latihan & Penilaian
    Theme: ruangguru-inspired — vibrant orange primary,
           blue secondary, white / very-light surfaces, Inter,
           pill buttons + rounded (12px) cards, friendly energy.
@@ -481,6 +481,29 @@ select:focus, input:focus, textarea:focus {
 .step-text { margin: 0 0 8px; color: var(--ink); white-space: pre-wrap; }
 .step-note { font-size: .82rem; color: var(--ink-faint); margin: 6px 0 0; }
 .step-note::before { content: "Catatan: "; font-weight: 600; color: var(--ink-soft); }
+
+/* ===================== Checklist (langkah kerja) ===================== */
+.checklist { margin: 8px 0 0; padding-left: 0; list-style: none; counter-reset: step; }
+.checklist__item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 12px; margin-bottom: 8px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  counter-increment: step;
+  transition: border-color .14s ease, background .14s ease;
+}
+.checklist__item::before {
+  content: counter(step);
+  flex: 0 0 auto;
+  width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--primary-tint); color: var(--primary-700);
+  font-family: var(--font-display); font-weight: 700; font-size: .82rem;
+}
+.checklist__box { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--primary); flex: 0 0 auto; cursor: pointer; }
+.checklist__text { color: var(--ink); line-height: 1.5; }
+.checklist__item:has(.checklist__box:checked) { background: var(--sev-low-bg); border-color: var(--sev-low); }
+.checklist__item:has(.checklist__box:checked) .checklist__text { text-decoration: line-through; color: var(--ink-soft); }
 
 /* ===================== Asisten AI chat ===================== */
 .chat-bubble {

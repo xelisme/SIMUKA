@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MikroTik Praktik — Guru & Juri AI</title>
+  <title>UKK TKJ 2026 — Platform Latihan & Penilaian</title>
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,15 +23,15 @@
           </svg>
         </div>
         <div class="brand__text">
-          <span class="brand__title">MikroTik Praktik</span>
-          <span class="brand__subtitle">Guru &amp; Juri AI</span>
+          <span class="brand__title">UKK TKJ 2026</span>
+          <span class="brand__subtitle">Platform Latihan &amp; Penilaian</span>
         </div>
       </div>
 
       <nav class="nav" id="nav" aria-label="Navigasi utama">
-        <button class="nav__tab is-active" data-view="buat">Buat Soal</button>
+        <button class="nav__tab is-active" data-view="buat">Buat Soal Praktik</button>
         <button class="nav__tab" data-view="nilai">Nilai Konfigurasi</button>
-        <button class="nav__tab" data-view="tutorial">Tutorial / Latihan</button>
+        <button class="nav__tab" data-view="tutorial">Jobsheet Latihan</button>
         <button class="nav__tab" data-view="settings">Settings</button>
       </nav>
     </div>
@@ -42,8 +42,8 @@
     <!-- ============ VIEW 1: BUAT SOAL ============ -->
     <section class="view is-active" id="view-buat" aria-label="Buat Soal">
       <div class="view-head">
-        <h1 class="view-title">Buat Soal</h1>
-        <p class="view-desc">Minta guru AI menyusun skenario praktik MikroTik berdasarkan level, topik, dan mode yang kamu pilih.</p>
+        <h1 class="view-title">Buat Soal Praktik</h1>
+        <p class="view-desc">Minta guru AI menyusun skenario praktik berdasarkan paket kompetensi, level, dan catatan yang kamu pilih.</p>
       </div>
 
       <div class="card form-card">
@@ -58,25 +58,11 @@
           </div>
 
           <div class="field">
-            <label for="gen-topic">Topik</label>
-            <select id="gen-topic" name="topic">
-              <option value="">Memuat daftar topik…</option>
+            <label for="gen-package">Paket Kompetensi</label>
+            <select id="gen-package" name="package">
+              <option value="">— pilih paket UKK TKJ —</option>
             </select>
-            <small class="hint">Pilih topik dari bank skenario, atau biarkan AI memilih.</small>
-          </div>
-
-          <div class="field">
-            <span class="field-label">Mode</span>
-            <div class="radio-row" role="radiogroup" aria-label="Mode">
-              <label class="radio-pill">
-                <input type="radio" name="mode" value="cli" checked />
-                <span>CLI</span>
-              </label>
-              <label class="radio-pill">
-                <input type="radio" name="mode" value="gui" />
-                <span>GUI Winbox</span>
-              </label>
-            </div>
+            <small class="hint">Pilih paket, lalu guru AI menyusun skenario praktik dari elemen kompetensinya.</small>
           </div>
 
           <div class="field">
@@ -99,12 +85,12 @@
     <section class="view" id="view-nilai" aria-label="Nilai Konfigurasi">
       <div class="read-only-banner" role="note">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm0 2.2 6 2.25V11c0 3.9-2.5 7.4-6 8.9-3.5-1.5-6-5-6-8.9V6.45L12 4.2Zm-1 5.3v5h2v-5h-2Zm0-3v2h2V6.5h-2Z"/></svg>
-        <span>Audit bersifat <strong>READ-ONLY</strong>. Skill tidak mengubah konfigurasi router.</span>
+        <span>Audit bersifat <strong>READ-ONLY</strong>. Skill tidak mengubah konfigurasi perangkat jaringan.</span>
       </div>
 
       <div class="view-head">
         <h1 class="view-title">Nilai Konfigurasi</h1>
-        <p class="view-desc">Pilih skenario, lalu audit router secara langsung lewat SSH atau tempel hasil konfigurasi.</p>
+        <p class="view-desc">Pilih skenario, lalu audit perangkat jaringan secara langsung lewat SSH atau tempel hasil konfigurasi.</p>
       </div>
 
       <div class="card form-card">
@@ -121,16 +107,30 @@
         </div>
 
         <div class="field">
+          <label for="assess-package">Paket Kompetensi (opsional)</label>
+          <div class="combo">
+            <select id="assess-package" name="assessPackage">
+              <option value="">— pilih paket —</option>
+            </select>
+            <span class="combo__sep">elemen</span>
+            <select id="assess-element" name="assessElement">
+              <option value="">— pilih elemen —</option>
+            </select>
+          </div>
+          <small class="hint">Pilih paket lalu elemen kompetensi untuk menilai hasil konfigurasi berdasarkan standar.</small>
+        </div>
+
+        <div class="field">
           <span class="field-label">Mode penilaian</span>
           <div class="radio-row" role="radiogroup" aria-label="Mode penilaian">
             <label class="radio-pill">
               <input type="radio" name="assess-mode" value="cli" checked />
               <span>CLI</span>
             </label>
-            <label class="radio-pill">
-              <input type="radio" name="assess-mode" value="gui" />
-              <span>GUI Winbox</span>
-            </label>
+              <label class="radio-pill">
+                <input type="radio" name="assess-mode" value="gui" />
+                <span>GUI</span>
+              </label>
           </div>
         </div>
       </div>
@@ -184,7 +184,7 @@
 
           <div class="field">
             <label for="ssh-extra">Perintah tambahan (opsional, satu per baris)</label>
-            <textarea id="ssh-extra" rows="3" placeholder="/ip firewall filter print&#10;/interface print"></textarea>
+            <textarea id="ssh-extra" rows="3" placeholder="show running-config&#10;display current-configuration&#10;ip a"></textarea>
           </div>
 
           <div class="form-actions">
@@ -211,9 +211,9 @@
       <div class="card panel" id="panel-paste">
         <form id="form-paste" class="form" autocomplete="off">
           <div class="field">
-            <label for="paste-output">Hasil output router</label>
-            <textarea id="paste-output" rows="12" placeholder="Tempel hasil perintah seperti:&#10;/export terse&#10;/ip firewall filter print&#10;..."></textarea>
-            <small class="hint">Saran: tempel hasil <code>/export</code> atau <code>print</code> dari router agar penilaian lebih akurat.</small>
+            <label for="paste-output">Hasil output perangkat jaringan</label>
+            <textarea id="paste-output" rows="12" placeholder="Tempel hasil perintah seperti:&#10;show running-config&#10;display current-configuration&#10;ip a&#10;..."></textarea>
+            <small class="hint">Saran: tempel hasil perintah read-only (show/display/cat/ip) dari perangkat jaringan agar penilaian lebih akurat.</small>
           </div>
           <div class="form-actions">
             <button type="submit" class="btn btn--primary" id="btn-paste">
@@ -230,8 +230,8 @@
     <!-- ============ VIEW 4: TUTORIAL / LATIHAN ============ -->
     <section class="view" id="view-tutorial" aria-label="Tutorial / Latihan">
       <div class="view-head">
-        <h1 class="view-title">Tutorial / Latihan</h1>
-        <p class="view-desc">Buat jobsheet latihan berpanduan. Guru AI menyusun langkah konfigurasi MikroTik lengkap dengan latihan praktik di router.</p>
+        <h1 class="view-title">Jobsheet Latihan</h1>
+        <p class="view-desc">Buat jobsheet latihan berpanduan. Guru AI menyusun langkah konfigurasi lengkap dengan latihan praktik di perangkat jaringan.</p>
       </div>
 
       <div class="card form-card">
@@ -246,9 +246,11 @@
           </div>
 
           <div class="field">
-            <label for="tut-topic">Topik</label>
-            <input type="text" id="tut-topic" name="topic" placeholder="mis. Hotspot WiFi Cafe, VLAN, VPN..." />
-            <small class="hint">Kosongkan untuk biarkan AI memilih topik.</small>
+            <label for="tut-package">Paket Kompetensi</label>
+            <select id="tut-package" name="package">
+              <option value="">— pilih paket UKK TKJ —</option>
+            </select>
+            <small class="hint">Pilih paket, lalu elemen kompetensi di bawahnya.</small>
           </div>
 
           <div class="field">
@@ -256,7 +258,7 @@
             <div class="radio-row" role="radiogroup" aria-label="Mode">
               <label class="radio-pill">
                 <input type="radio" name="tut-mode" value="gui" />
-                <span>GUI Winbox</span>
+                <span>GUI</span>
               </label>
               <label class="radio-pill">
                 <input type="radio" name="tut-mode" value="cli" />
@@ -270,11 +272,11 @@
           </div>
 
           <div class="field">
-            <label for="tut-source">Sumber Jobsheet (opsional)</label>
-            <select id="tut-source" name="source">
-              <option value="">Bebas (ai pilih)</option>
+            <label for="tut-element">Elemen Kompetensi</label>
+            <select id="tut-element" name="element">
+              <option value="">— pilih elemen —</option>
             </select>
-            <small class="hint">Pilih jobsheet PDF sebagai acuan, atau biarkan AI menyusun bebas.</small>
+            <small class="hint">Elemen kompetensi yang akan dibuatkan jobsheet latihan.</small>
           </div>
 
           <div class="form-actions">
@@ -361,7 +363,7 @@
       </div>
       <div class="chat__messages" id="chat-messages"></div>
       <form class="chat__input" id="chat-form">
-        <textarea id="chat-text" rows="1" placeholder="Tanya soal MikroTik…"></textarea>
+        <textarea id="chat-text" rows="1" placeholder="Tanya soal TKJ…"></textarea>
         <button type="submit" class="btn btn--primary chat__send" id="chat-send"><span class="btn__label">Kirim</span></button>
       </form>
     </div>

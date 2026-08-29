@@ -1,4 +1,4 @@
-# Render deployment config for MikroTik Praktik — Guru & Juri AI
+# Render deployment config for UKK TKJ 2026 — Platform Latihan & Penilaian
 #
 # Node version is taken from package.json "engines.node" (>=18) — no separate
 # pin needed here.

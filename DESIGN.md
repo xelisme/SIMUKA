@@ -1,6 +1,6 @@
 ---
-name: MikroTik Praktik — Guru & Juri AI
-description: Student-first MikroTik practice lab with a read-only AI juri that grades real router configs safely, styled in a friendly Ruangguru-inspired learning surface.
+name: UKK TKJ 2026 — Platform Latihan & Penilaian
+description: Student-first UKK TKJ 2026 practice & assessment lab with a read-only AI juri that grades real network-device output safely, styled in a friendly Ruangguru-inspired learning surface.
 colors:
   primary: "#f26d0f"
   primary-tint: "#fdeee2"
@@ -92,13 +92,13 @@ components:
     size: "56px"
 ---
 
-# Design System: MikroTik Praktik — Guru & Juri AI
+# Design System: UKK TKJ 2026 — Platform Latihan & Penilaian
 
 ## Overview
 
 **Creative North Star: "The Friendly Belajar Bench" (Ruangguru-inspired)**
 
-A welcoming, high-energy learning surface where students practice real MikroTik configs with a calm safety net. The interface borrows the friendly, student-first language of Indonesia's favorite belajar platform: vibrant orange as the action color, a confident blue as the learning companion, white/very-light surfaces, Inter throughout, and pill-shaped, rounded components that feel approachable rather than technical. The product's read-only promise stays visible (a clear "READ-ONLY" banner on every assessment), but the mood is encouraging and energetic — learning should feel inviting, not clinical.
+A welcoming, high-energy learning surface where students practice real TKJ praktik jaringan (switch, router, server, fiber optik) with a calm safety net. The interface borrows the friendly, student-first language of Indonesia's favorite belajar platform: vibrant orange as the action color, a confident blue as the learning companion, white/very-light surfaces, Inter throughout, and pill-shaped, rounded components that feel approachable rather than technical. The product's read-only promise stays visible (a clear "READ-ONLY" banner on every assessment), but the mood is encouraging and energetic — learning should feel inviting, not clinical.
 
 The system is student-first: big friendly CTAs ("Buat Soal", "Generate Tutorial", "Nilai Sekarang"), rounded card-based content, and the AI assistant (chat, hints) signalled with the orange accent so help is always one tap away. Motion is lively but smooth — short lifts and fades that make the app feel responsive and alive.
 
@@ -145,7 +145,7 @@ The palette is a friendly belajar surface: vibrant orange for action, blue for t
 
 **Font:** Inter (with system-ui fallback) for everything — display, body, labels. **Mono:** JetBrains Mono for terminal logs, CLI commands, code.
 
-**Character:** A friendly, modern belajar handout. Inter's rounded humanist forms keep the tone warm and approachable; JetBrains Mono makes the router's voice (commands, output) feel authentic. No serif, no technical display face — the goal is welcoming clarity.
+**Character:** A friendly, modern belajar handout. Inter's rounded humanist forms keep the tone warm and approachable; JetBrains Mono makes the perangkat jaringan's voice (commands, output) feel authentic. No serif, no technical display face — the goal is welcoming clarity.
 
 ### Hierarchy
 - **Display** (700, 1.9rem, line-height 1.1, -0.5px): view titles and scenario headings.
@@ -204,7 +204,7 @@ Friendly and rounded. Cards use **12px** (`--radius`); controls, inputs, buttons
 
 ### Signature Components
 - **Read-Only Banner:** orange/blue-tinted strip stating the audit is READ-ONLY — the product's safety promise, made visible on every assessment view.
-- **Terminal:** dark console with mac-style dots, mono text, color-coded command/output/error lines. The "real router" voice.
+- **Terminal:** dark console with mac-style dots, mono text, color-coded command/output/error lines. The "real perangkat jaringan" voice.
 - **Issue Card:** white card with a 4px left border in the severity color (green/amber/red), a severity badge, and L1→L2→L3 hint buttons (blue for L2, red-tint for L3). The assessment deliverable.
 - **Chat (Asisten AI):** fixed orange bubble (56px) bottom-right; panel is a 384px card with a friendly header, message bubbles (orange-tint for user, white for assistant, red-tint for errors), and a bouncing typing indicator.
 

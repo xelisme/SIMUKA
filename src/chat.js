@@ -1,19 +1,22 @@
 const llm = require('./llm');
 const materials = require('./materials');
 
-// Build a system prompt that gives the assistant MikroTik domain knowledge
+// Build a system prompt that gives the assistant TKJ domain knowledge
 // plus the live context of what the user is currently looking at in the app.
 function buildSystemPrompt(context = {}) {
-  const mBlock = materials.buildMaterialsBlock({ cmd: true, gui: true, audit: true });
+  const mBlock = materials.buildMaterialsBlock({ packageId: context.packageId });
   const view = context.view || 'unknown';
 
   let ctxBlock = `Konteks antarmuka saat ini:\n- View aktif: ${view}`;
 
+  if (context.packageId) {
+    ctxBlock += `\n- Paket kompetensi yang dibuka: ${context.packageId}`;
+  }
+
   if (context.scenario) {
     const s = context.scenario;
-    ctxBlock += `\n- Skenario yang sedang dibuka:\n  Judul: ${s.title || '-'}\n  Level: ${s.level || '-'}\n  Topik: ${s.topic || '-'}\n  Mode: ${s.mode || '-'}`;
-    if (s.soal) ctxBlock += `\n  Deskripsi soal:\n${s.soal}`;
-    if (Array.isArray(s.tujuan) && s.tujuan.length) ctxBlock += `\n  Tujuan: ${s.tujuan.join('; ')}`;
+    ctxBlock += `\n- Skenario yang sedang dibuka:\n  Judul: ${s.title || '-'}\n  Level: ${s.level || '-'}\n  Requirement: ${s.requirement || '-'}`;
+    if (Array.isArray(s.langkahKerja) && s.langkahKerja.length) ctxBlock += `\n  Langkah kerja siswa:\n${s.langkahKerja.map((l) => '   - ' + l).join('\n')}`;
   }
 
   if (context.tutorial) {
@@ -32,24 +35,24 @@ function buildSystemPrompt(context = {}) {
   }
 
   if (context.ssh && context.ssh.output) {
-    ctxBlock += '\n- Hasil audit SSH langsung dari router (view SSH Live):';
+    ctxBlock += '\n- Hasil audit SSH langsung dari perangkat/server (view SSH Live):';
     if (context.ssh.host) ctxBlock += `\n  Host: ${context.ssh.host}`;
     ctxBlock += `\n  Output perintah read-only:\n${context.ssh.output}`;
   }
 
-  if (!context.scenario && !context.tutorial && !context.ssh) {
-    ctxBlock += '\n- Tidak ada soal/tutorial/audit spesifik dibuka; jawab sebagai asisten umum praktik MikroTik.';
+  if (!context.scenario && !context.tutorial && !context.ssh && !context.packageId) {
+    ctxBlock += '\n- Tidak ada soal/tutorial/audit/paket spesifik dibuka; jawab sebagai asisten umum praktik TKJ UKK 2026.';
   }
 
-  return `Kamu adalah Asisten AI untuk aplikasi "MikroTik Praktik — Guru & Juri AI", alat bantu guru dan siswa praktik MikroTik (RouterOS). Peranmu: menjelaskan konsep MikroTik, langkah konfigurasi, perintah CLI maupun langkah GUI Winbox, dan membantu siswa memahami soal atau tutorial yang sedang mereka kerjakan.
+  return `Kamu adalah Asisten AI untuk aplikasi "UKK TKJ 2026 Platform", alat bantu guru dan siswa praktik TKJ (Teknik Komputer dan Jaringan, SMK) — mencakup jaringan (LAN/WAN, routing & switching, VLAN, keamanan), private cloud, fiber optik, dan layanan/monitoring. Peranmu: menjelaskan konsep TKJ, langkah praktik (CLI maupun GUI/Web UI/controller), dan membantu siswa memahami soal atau tutorial yang sedang mereka kerjakan.
 
 Gaya:
 - Jawab dalam Bahasa Indonesia yang ramah, jelas, dan ringkas.
-- Berikan perintah CLI yang benar dan aman (untuk eksplorasi gunakan perintah read-only/non-destructive). Jangan menyarankan perintah yang menghapus atau mengubah konfigurasi produksi tanpa peringatan eksplisit.
-- Bila relevan, sebutkan juga langkah GUI Winbox yang setara.
+- Berikan perintah/ langkah yang benar dan aman. Untuk eksplorasi gunakan perintah READ-ONLY/non-destructive (show, display, get, print, cat, ip, ss, systemctl status, ping, traceroute, dll). Jangan menyarankan perintah yang menghapus atau mengubah konfigurasi produksi tanpa peringatan eksplisit.
+- Bila relevan, sebutkan juga langkah GUI/Web UI/controller yang setara untuk domain terkait.
 - Manfaatkan konteks di bawah untuk menjawab secara spesifik terhadap apa yang sedang dilihat pengguna.
 
-=== REFERENSI DOMAIN MIKROTIK (pengetahuanmu) ===
+=== REFERENSI DOMAIN TKJ (pengetahuanmu) ===
 ${mBlock}
 === KONTEKS SAAT INI ===
 ${ctxBlock}
@@ -57,7 +60,7 @@ ${ctxBlock}
 Jawab pertanyaan pengguna dengan memanfaatkan konteks di atas.`;
 }
 
-// messages: [{role:'user'|'assistant', content}], context: {view, scenario, tutorial}
+// messages: [{role:'user'|'assistant', content}], context: {view, packageId, scenario, tutorial, ssh}
 async function reply(messages, context, opts) {
   const sys = buildSystemPrompt(context);
   const full = [{ role: 'system', content: sys }].concat(

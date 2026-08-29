@@ -8,59 +8,59 @@ web
 
 ## Users
 
-Primary: **Siswa (student)** — learners practicing MikroTik RouterOS configuration, in a lab/class setting or self-directed. They generate practice scenarios (soal) and jobsheet tutorials, configure a real or virtual router, and get assessed.
-Secondary: **Guru (teacher/instructor)** — creates scenarios, reviews assessment output, and grades. The product is built student-first; teacher tooling is present but secondary.
+Primary: **Siswa (student)** — peserta UKK TKJ 2026 (jurusan Teknik Komputer dan Jaringan, SMK) yang berlatih praktik jaringan untuk paket P1–P4. Mereka membuat soal praktik (skenario bergaya SPK), membaca jobsheet tutorial, mengerjakan di perangkat nyata/virtual, lalu dinilai.
+Secondary: **Guru (teacher/instructor)** — membuat/review soal, memeriksa hasil penilaian, dan menilai. Produk dibangun student-first; tool guru ada tapi sekunder.
 
 ## Product Purpose
 
-A web app that helps students learn and practice MikroTik RouterOS by doing. It generates practice scenarios and jobsheet-style tutorials, then — its defining feature — assesses the student's actual router configuration through **read-only SSH** (or pasted `/export` output) with graded hints (L1→L2→L3) that teach rather than reveal. An embedded AI chat assistant explains concepts and the current context (scenario/tutorial) in Bahasa Indonesia.
+Web app untuk membantu siswa berlatih dan dinilai untuk Uji Kompetensi Keahlian (UKK) 2026 TKJ dengan cara mengerjakan. Ia menyusun soal praktik bergaya SPK (konteks bisnis, requirement, batasan, langkah kerja, kriteria sukses tersembunyi) dan tutorial jobsheet dari elemen kompetensi paket resmi, lalu — fitur utamanya — menilai hasil praktik siswa melalui **SSH baca-saja** (atau output yang di-paste) dengan petunjuk bertingkat (L1→L2→L3) yang mengajar而非 memberi jawaban. Asisten AI chat menjelaskan konsep dan konteks saat ini (skenario/tutorial) dalam Bahasa Indonesia.
 
 ## Positioning
 
-**Read-only AI juri.** The meaningful, copy-resistant mechanism: the AI acts as a jury/grader over a *real* router configuration captured safely via read-only SSH — it never modifies the router, never runs destructive commands, and shows every command before running it. Students get authentic, risk-free assessment of real configs.
+**Read-only AI juri.** Mekanisme inti yang sulit ditiru: AI bertindak sebagai juri yang menilai hasil praktik perangkat jaringan nyata yang diambil secara aman via SSH baca-saja — tidak pernah mengubah perangkat, tidak menjalankan perintah destruktif, dan menampilkan setiap perintah sebelum menjalankannya. Siswa mendapat penilaian autentik dan bebas risiko.
 
 ## Operating Context
 
-- Students work on physical or virtual MikroTik routers (RouterOS) in labs or at home.
-- Practice sources: AI-generated scenarios, AI-generated jobsheet tutorials (sourced from PDF jobsheets + the mikrotik-praktik-juri skill references), or pasted config output.
-- Assessment modes: live read-only SSH audit, or paste of router output.
-- AI is OpenAI-compatible (currently a local model); configured via a Settings page.
-- Classroom language: Bahasa Indonesia.
+- Siswa mengerjakan di perangkat jaringan nyata/virtual (switch, router, server, instalasi fiber optik) di lab atau mandiri, sesuai paket P1–P4.
+- Sumber latihan: soal yang di-generate AI dari elemen kompetensi resmi (`data/ukk2026.json`), tutorial jobsheet dari elemen yang sama, atau output perangkat yang di-paste.
+- Mode penilaian: audit SSH baca-saja langsung, atau paste output perangkat.
+- AI kompatibel OpenAI (saat ini model lokal/Proxy); diatur via halaman Settings.
+- Bahasa kelas: Bahasa Indonesia.
 
 ## Capabilities and Constraints
 
 Capabilities:
-- Generate scenarios (soal) with server-side hidden success criteria.
-- Generate tutorials/jobsheets (GUI + CLI steps) from PDF sources + skill references.
-- Assess router config via read-only SSH or pasted output; graded L1→L2→L3 hints.
-- Context-aware AI chat assistant tied to the current view/scenario/tutorial.
+- Generate soal praktik (skenario) dengan kriteria sukses tersembunyi di sisi server.
+- Generate tutorial/jobsheet (langkah GUI + CLI) dari elemen kompetensi resmi per paket.
+- Nilai hasil perangkat via SSH baca-saja atau output paste; petunjuk L1→L2→L3 bertingkat.
+- Asisten AI chat kontekstual terikat view/skenario/tutorial saat ini.
 
-Binding constraints (must be preserved by future work):
-- **Read-only SSH**: assessment must never modify the router — read-only commands only; destructive commands are rejected.
-- **Bahasa Indonesia**: UI and copy stay in Indonesian.
+Binding constraints (harus dijaga oleh pekerjaan mendatang):
+- **SSH baca-saja**: penilaian tidak boleh mengubah perangkat — hanya perintah read-only; perintah destruktif ditolak.
+- **Bahasa Indonesia**: UI dan copy tetap dalam Bahasa Indonesia.
 
-Current implementation (not flagged as binding): local/offline LLM; no build step (plain HTML/CSS/JS + Node/Express server).
+Current implementation (tidak di-flag binding): LLM lokal/proxy; tanpa build step (HTML/CSS/JS polos + server Node/Express).
 
 ## Brand Commitments
 
-- Name: **MikroTik Praktik — Guru & Juri AI**.
-- Voice: friendly, educational Bahasa Indonesia; the AI is a patient tutor and a fair jury.
-- No external brand assets, logos, or legal/proof materials confirmed.
+- Name: **UKK TKJ 2026 — Platform Latihan & Penilaian**.
+- Voice: ramah, edukatif Bahasa Indonesia; AI adalah tutor sabar sekaligus juri adil.
+- Tanpa aset merek eksternal, logo, atau materi hukum/bukti yang dikonfirmasi.
 
 ## Evidence on Hand
 
-- Skill references (domain truth): `/home/nyaw/.config/opencode/skills/mikrotik-praktik-juri/references/` (command-reference.md, bank-skenario.md, checklist-audit.md, checklist-gui-winbox.md).
-- Jobsheet PDFs in `sources/`.
-- The application source itself (server.js, src/*, public/*).
-- No testimonials, case studies, press, or customer data. Do not fabricate any.
+- Data resmi (kebenaran domain): `data/ukk2026.json` (paket, unit, elemen, langkah kerja, peralatan, contoh soal) + `src/packages.js`.
+- Referensi domain: `references/tkj-domain.md`.
+- Source aplikasi itu sendiri (server.js, src/*, public/*).
+- Tanpa testimoni, studi kasus, atau data pelanggan. Jangan fabrikasi.
 
 ## Product Principles
 
-1. **Safety first, always.** Assessment is read-only; the AI never alters the student's router.
-2. **Learn by doing.** Real router configs, real feedback — not simulations.
-3. **Guide, don't give.** Graded hints (L1→L2→L3) teach the student to find the answer.
-4. **Indonesian-first.** Accessible to local students and teachers by default.
+1. **Safety first, always.** Penilaian baca-saja; AI tidak pernah mengubah perangkat siswa.
+2. **Learn by doing.** Praktik perangkat nyata, umpan balik nyata — bukan simulasi.
+3. **Guide, don't give.** Petunjuk bertingkat (L1→L2→L3) mengajari siswa menemukan jawaban.
+4. **Indonesian-first.** Akses default untuk siswa dan guru lokal.
 
 ## Accessibility & Inclusion
 
-Web app; should be usable by students with basic web access. No specific disability requirements established beyond standard web usability. Future work should meet WCAG AA where feasible.
+Web app; harus usable oleh siswa dengan akses web dasar. Belum ada kebutuhan disabilitas spesifik di luar usability web standar. Pekerjaan mendatang sebaiknya memenuhi WCAG AA bila memungkinkan.

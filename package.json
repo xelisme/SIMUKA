@@ -1,7 +1,7 @@
 {
   "name": "soal-generator",
   "version": "1.0.0",
-  "description": "MikroTik Praktik — Guru & Juri AI: student-first web app that generates MikroTik practice scenarios & jobsheets and grades real router configs via read-only SSH.",
+  "description": "UKK TKJ 2026 — Platform Latihan & Penilaian: student-first web app that generates UKK TKJ practice scenarios (soal) & jobsheets and grades real network-device output via read-only SSH or paste.",
   "main": "server.js",
   "repository": {
     "type": "git",
