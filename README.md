@@ -1,4 +1,6 @@
-https://github.com/user-attachments/assets/fc7badba-2e6e-4537-908a-7e3e2545e01c
+
+https://github.com/user-attachments/assets/091cd0ff-28c8-4bea-ae82-5e74acb6bd44
+
 
 # SIMUKA — Simulasi UKK TKJ 2026
 
@@ -14,7 +16,7 @@ https://github.com/user-attachments/assets/fc7badba-2e6e-4537-908a-7e3e2545e01c
 
 Platform latihan dan penilaian untuk Uji Kompetensi Keahlian (UKK) 2026 jurusan Teknik Komputer dan Jaringan (TKJ) SMK. Mengambil dari paket soal resmi (P1–P4) dan bertindak sebagai juri baca-saja yang menilai praktik siswa secara aman.
 
-> **SIMUKA bukan simulator.** Ini pendamping latihan & penilaian UKK TKJ 2026 — latihan dan jobsheet dikerjakan di tools masing-masing (Packet Tracer, WinBox, gear nyata, dll), lalu dinilai di sini.
+> **SIMUKA bukan hanya simulator.** Ini pendamping latihan & penilaian UKK TKJ 2026 — latihan dan jobsheet dikerjakan di tools masing-masing (Packet Tracer, WinBox, gear nyata, dll), lalu dinilai di sini.
 
 Gunakan endpoint apa pun yang kompatibel dengan OpenAI. Atur di panel Settings atau via environment variable. Tanpa ubah kode, tanpa lock-in.
 
@@ -84,6 +86,9 @@ Dua cara (GUI menimpa env):
 
 ---
 
+## Sumber Soal
+**Soal UKK:** https://smk.kemendikdasmen.go.id/ukk
+
 ## Repositori
 
 <https://github.com/xelisme/SIMUKA>
@@ -93,3 +98,7 @@ Dua cara (GUI menimpa env):
 MIT - lihat [LICENSE](LICENSE).
 
 Built by xelisme.
+
+> Disclaimer: project ini di buat oleh AI dengan ide dari manusia.
+
+Baca juga: [https://github.com/xelisme/mikrotik-praktik](https://github.com/xelisme/MikroTik-Praktik)
